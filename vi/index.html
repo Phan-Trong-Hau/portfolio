@@ -85,5 +85,6 @@ g.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropag
 setInterval(function(){if(auto&&!hold&&seen&&!document.hidden)go(idx()+1)},4000);
 if('IntersectionObserver' in window){if(!reduce)g.classList.add('pre');new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;if(seen&&g.classList.contains('pre')){g.classList.remove('pre');g.classList.add('in')}})},{threshold:.3}).observe(g)}else seen=true;
 build();paint()})})()</script>
+<!-- zoom:start --><dialog class="portrait-zoom" aria-label="Xem ảnh lớn"><img src="../assets/hau-960.jpg" width="960" height="960" alt=""><button type="button" aria-label="Đóng">×</button></dialog><script>(function(){var p=document.querySelector('.portrait picture'),d=document.querySelector('.portrait-zoom');if(!p||!d||!d.showModal)return;p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label','Xem ảnh lớn');p.style.cursor='zoom-in';function o(){d.showModal()}p.addEventListener('click',o);p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}});d.addEventListener('click',function(){d.close()})})()</script><!-- zoom:end -->
 <script>addEventListener('load',function(){var s=document.createElement('script');s.src='https://kai.phantronghau.com/widget.js';s.async=true;document.body.appendChild(s)})</script>
 </body></html>
