@@ -49,6 +49,12 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/claude-notify/"/>
   </url>
   <url>
+    <loc>https://www.phantronghau.com/projects/data-lakehouse/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/data-lakehouse/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/data-lakehouse/"/>
+  </url>
+  <url>
     <loc>https://www.phantronghau.com/projects/dh-2026/</loc>
     <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/dh-2026/"/>
@@ -91,10 +97,22 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/linux-nitrosense/"/>
   </url>
   <url>
+    <loc>https://www.phantronghau.com/projects/llm-gateway/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/llm-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/llm-gateway/"/>
+  </url>
+  <url>
     <loc>https://www.phantronghau.com/projects/lofi-panel/</loc>
     <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/lofi-panel/"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/lofi-panel/"/>
+  </url>
+  <url>
+    <loc>https://www.phantronghau.com/projects/mini-inference-engine/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/mini-inference-engine/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/mini-inference-engine/"/>
   </url>
   <url>
     <loc>https://www.phantronghau.com/projects/mysheo-flex/</loc>
@@ -175,6 +193,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/claude-notify/"/>
   </url>
   <url>
+    <loc>https://www.phantronghau.com/vi/projects/data-lakehouse/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/data-lakehouse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/data-lakehouse/"/>
+  </url>
+  <url>
     <loc>https://www.phantronghau.com/vi/projects/dh-2026/</loc>
     <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/dh-2026/"/>
@@ -217,10 +241,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/linux-nitrosense/"/>
   </url>
   <url>
+    <loc>https://www.phantronghau.com/vi/projects/llm-gateway/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/llm-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/llm-gateway/"/>
+  </url>
+  <url>
     <loc>https://www.phantronghau.com/vi/projects/lofi-panel/</loc>
     <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/lofi-panel/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/lofi-panel/"/>
+  </url>
+  <url>
+    <loc>https://www.phantronghau.com/vi/projects/mini-inference-engine/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/mini-inference-engine/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/mini-inference-engine/"/>
   </url>
   <url>
     <loc>https://www.phantronghau.com/vi/projects/mysheo-flex/</loc>
