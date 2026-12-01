@@ -229,7 +229,7 @@ for (const lang of LANGS) {
   const picked = new Set(posts.filter(p => p.home === true).map(p => p.slug));
   const latest = [...list.filter(p => picked.has(p.slug)), ...list.filter(p => !picked.has(p.slug))].slice(0, 3);
   const section = latest.length
-    ? `<section id="blog" class="section" aria-labelledby="blog-home-title"><div class="section-heading"><h2 id="blog-home-title">${u.homeH}</h2><div class="heading-side"><a class="see-all" href="blog/">${u.allPosts}</a><div class="scroll-nav" data-scroll="post-grid"><button type="button" aria-label="${u.prevPosts}">←</button><button type="button" aria-label="${u.nextPosts}">→</button></div></div></div><ul class="carousel post-grid-home" id="post-grid" data-dots="post-dots">${latest.map(p => card(p, lang, 'home', 'h3')).join('')}</ul><div class="carousel-dots" id="post-dots" data-label="${u.toSlide}"></div></section>`
+    ? `<section id="blog" class="section" aria-labelledby="blog-home-title"><div class="section-heading"><h2 id="blog-home-title">${u.homeH}</h2><div class="heading-side"><a class="see-all" href="blog/">${u.allPosts}</a></div></div><ul class="carousel post-grid-home" id="post-grid" data-dots="post-dots">${latest.map(p => card(p, lang, 'home', 'h3')).join('')}</ul><div class="carousel-dots" id="post-dots" data-label="${u.toSlide}"></div></section>`
     : '';
   const re = /<!-- blog:start -->[\s\S]*?<!-- blog:end -->/;
   if (!re.test(s)) throw new Error(`${home}: missing <!-- blog:start --><!-- blog:end --> markers`);
