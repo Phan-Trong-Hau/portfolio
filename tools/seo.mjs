@@ -109,6 +109,29 @@ function lastmod(ROOT, d) {
     return date ? `\n    <lastmod>${date}</lastmod>` : '';
   } catch { return ''; }
 }
+// Remembers the language the visitor picked (EN/VI links in the top bar) in localStorage, and on
+// later visits opens the page in that language when the page has a version in it. Runs first in
+// <head> so the wrong language never flashes. Crawlers have no saved choice, so they are unaffected.
+function langMemory() {
+  try {
+    const cur = document.documentElement.lang === 'vi' ? 'vi' : 'en';
+    const want = localStorage.getItem('lang');
+    if (want && want !== cur) {
+      const alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+      if (alt) {
+        const u = new URL(alt.href);
+        location.replace(u.pathname + location.search + location.hash);
+        return;
+      }
+    }
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('.lang a[lang], a[data-lang]');
+      if (a) try { localStorage.setItem('lang', a.getAttribute('lang') || a.getAttribute('data-lang')); } catch {}
+    });
+  } catch {}
+}
+const LANG_MEMORY = `<script>(${langMemory.toString()})()</script>`;
+
 const SEO = /<!-- seo:start -->[\s\S]*?<!-- seo:end -->\n?/;
 
 export function syncSeo(ROOT) {
@@ -123,7 +146,7 @@ export function syncSeo(ROOT) {
     if (!s.includes('google-site-verification')) s = s.replace(/(<meta name="viewport"[^>]*>)/, `$1\n${VERIFY}`);
     // The relative hreflang links are replaced by the absolute ones in the SEO block.
     s = s.replace(/<link rel="alternate" hreflang="(?:en|vi)" href="[^"]*">\n?/g, '');
-    const block = `<!-- seo:start -->\n${headFor(s, d, url, set.has(pair(d)) ? url(pair(d)) : null)}\n<!-- seo:end -->\n`;
+    const block = `<!-- seo:start -->\n${headFor(s, d, url, set.has(pair(d)) ? url(pair(d)) : null)}\n${LANG_MEMORY}\n<!-- seo:end -->\n`;
     s = SEO.test(s) ? s.replace(SEO, block) : s.replace('</head>', `${block}</head>`);
     fs.writeFileSync(f, s);
   }
