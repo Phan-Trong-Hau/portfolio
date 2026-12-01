@@ -27,19 +27,6 @@
 <main class="container" id="home">
 <div class="topbar"><a class="back" href="../">← Tất cả bài viết</a></div>
 <article class="article" aria-labelledby="post-title"><header class="article-head"><p class="post-meta"><time datetime="2026-11-12">12 tháng 11, 2026</time> · 7 phút đọc</p><h1 id="post-title">Dùng AI tìm lỗ hổng bảo mật trong tool MCP trên GCP: con người đặt nghi vấn, AI làm phần còn lại</h1><p class="intro-text">Một lỗ hổng làm lộ access token GCP đã nằm ngay trước mắt mọi người. Vì sao không ai thấy, và mình đã phối hợp với AI để tìm ra nó thế nào.</p><ul class="chips"><li>#ai</li><li>#bao-mat</li><li>#mcp</li><li>#gcp</li></ul></header>
-<!-- toc:start --><nav class="toc" aria-label="Trong trang này"><p class="toc-title">Trong trang này</p><ol><li><a href="#boi-canh-ai-agent-tool-va-mot-tinh-nang-quot-custom-api-quot">Bối cảnh: AI agent, tool và một tính năng &quot;Custom API&quot;</a></li><li><a href="#vi-sao-khong-ai-tim-ra">Vì sao không ai tìm ra?</a></li><li><a href="#cau-hoi-cua-con-nguoi-quot-tool-nay-chay-voi-danh-tinh-cua-ai-quot">Câu hỏi của con người: &quot;Tool này chạy với danh tính của ai?&quot;</a></li><li><a href="#ai-lam-phan-con-lai">AI làm phần còn lại</a></li><li><a href="#huong-va-cho-loai-lo-hong-nay">Hướng vá cho loại lỗ hổng này</a></li><li><a href="#dieu-minh-rut-ra">Điều mình rút ra</a></li></ol></nav><script>(function follow() {
-  if (document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', follow);
-  const links = [...document.querySelectorAll('.toc a[href^="#"]')];
-  const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
-  if (!targets.length) return;
-  const mark = () => {
-    let cur = targets[0];
-    for (const t of targets) if (t.getBoundingClientRect().top < 140) cur = t;
-    for (const a of links) a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
-  };
-  addEventListener('scroll', mark, { passive: true });
-  mark();
-})()</script><!-- toc:end -->
 <div class="article-body"><p>Lỗ hổng nguy hiểm nhất mà mình từng tìm ra không nằm trong một đoạn code khó hiểu. Nó nằm trong một tính năng ai cũng biết, đã qua review, đã qua test, và được khách hàng dùng hằng ngày. Không ai thấy nó, không phải vì mọi người cẩu thả, mà vì <strong>mỗi phần của hệ thống đều đúng khi đứng riêng</strong>.</p>
 <p>Bài này kể lại cách mình tìm ra nó cùng AI. Bài học lớn nhất của mình: AI đọc code nhanh hơn mình rất nhiều, nhưng <strong>câu hỏi đúng vẫn phải do con người đặt ra</strong>.</p>
 <p><em>Lỗ hổng đã được vá. Mình bỏ tên công ty và các chi tiết có thể nhận diện hệ thống, và chỉ mô tả ở mức nguyên lý.</em></p>

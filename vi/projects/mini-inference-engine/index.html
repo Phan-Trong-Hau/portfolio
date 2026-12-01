@@ -40,19 +40,6 @@
 </div>
 <div class="prose"><p>Mình muốn hiểu vì sao phục vụ LLM nhanh hay chậm, đến từng tầng, thay vì coi vLLM là một hộp đen. Vì vậy mình tự viết tất cả: forward pass của Qwen2, KV cache phân trang, scheduler continuous batching, kernel CUDA C++ và một server HTTP nói chuyện bằng API của OpenAI. Bên trong engine không dùng vLLM, llama.cpp, flash-attn hay bitsandbytes; chúng chỉ xuất hiện như mốc để so sánh.</p><p>Phần nào cũng có test đối chiếu với chuẩn (PyTorch, HF transformers). Tối ưu nào cũng có số trước và sau, lệnh để đo lại, và lời giải thích dựa trên roofline mình đo trên chính chiếc laptop này. Những mục tiêu chưa đạt và những ý tưởng làm chậm đi cũng được ghi lại, và có mặt trên trang này.</p></div>
 </section>
-<!-- toc:start --><nav class="toc" aria-label="Trong trang này"><p class="toc-title">Trong trang này</p><ol><li><a href="#problem-title">Bài toán: LLM chờ bộ nhớ, không chờ phép tính</a></li><li><a href="#hw-title">Phần cứng: đo thật, không tin thông số</a></li><li><a href="#arch-title">Kiến trúc</a></li><li><a href="#life-title">Hành trình của một request</a></li><li><a href="#demo-title">Demo</a></li><li><a href="#deep-title">Đi sâu từng phần</a></li><li><a href="#res-title">Kết quả trên GTX 1650 (4 GB)</a></li><li><a href="#cmp-title">So sánh công bằng với llama.cpp, Ollama và vLLM</a></li><li><a href="#neg-title">Những gì không thành</a></li><li><a href="#dec-title">Các quyết định thiết kế</a></li><li><a href="#test-title">Cách mình kiểm thử</a></li><li><a href="#again-title">Nếu làm lại</a></li><li><a href="#run-title">Tự chạy thử</a></li></ol></nav><script>(function follow() {
-  if (document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', follow);
-  const links = [...document.querySelectorAll('.toc a[href^="#"]')];
-  const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
-  if (!targets.length) return;
-  const mark = () => {
-    let cur = targets[0];
-    for (const t of targets) if (t.getBoundingClientRect().top < 140) cur = t;
-    for (const a of links) a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
-  };
-  addEventListener('scroll', mark, { passive: true });
-  mark();
-})()</script><!-- toc:end -->
 
 <section class="section" aria-labelledby="problem-title"><div class="section-heading"><h2 id="problem-title">Bài toán: LLM chờ bộ nhớ, không chờ phép tính</h2></div>
 <div class="prose"><p>LLM viết câu trả lời từng token một (token gần giống một mẩu từ). Để sinh mỗi token, GPU phải đọc <strong>toàn bộ</strong> trọng số của model từ bộ nhớ một lần. Với Qwen2.5-0.5B ở fp16, đó là 988 MB cho mỗi token.</p><p>Một token cần khoảng 1 tỷ phép tính, còn GPU này làm được hơn 6 nghìn tỷ phép mỗi giây, nên riêng phần tính chỉ mất khoảng 0,16 ms. Nhưng đẩy 988 MB qua đường bộ nhớ 188,5 GB/s thì mất ít nhất <strong>5,27 ms</strong>. Phần lớn thời gian GPU ngồi chờ dữ liệu. Vì thế, với giai đoạn này (gọi là decode), thước đo đúng không phải FLOP/s mà là <strong>MBU</strong> (memory bandwidth utilization): một bước tiến gần mức sàn 5,27 ms tới đâu.</p><p>Hiểu được điều đó thì chỉ còn ba cách để nhanh hơn, và dự án dùng cả ba:</p><ol><li><strong>Đọc ít byte hơn:</strong> lượng tử hoá trọng số xuống INT8 hoặc INT4.</li><li><strong>Dùng mỗi byte cho nhiều người hơn:</strong> gộp nhiều request vào cùng một bước, để một lần đọc trọng số sinh ra một token cho mỗi người.</li><li><strong>Dùng mỗi byte cho nhiều token hơn:</strong> speculative decoding, model nhỏ đoán trước vài token rồi model lớn kiểm tra cả loạt trong một lượt.</li></ol><p>Mọi thứ còn lại trên trang này (kernel, scheduler, cách bố trí bộ nhớ) đều nhằm làm ba cách trên chạy được trên một con GPU nhỏ và khá “lệch chuẩn”.</p></div>

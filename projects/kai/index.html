@@ -39,19 +39,6 @@
 </div>
 <div class="prose"><p>Recruiters and clients usually have a few quick questions: what I have done, what I use, how to reach me. I wanted my portfolio to answer at once, in English or Vietnamese, never make things up, and keep running when my laptop is off.</p><p>The first version ran a small open model on my laptop’s 4 GB GPU, exposed through Tailscale Funnel. The current one runs fully in the cloud without costing anything. This page covers the new architecture, the guard layers, the X-ray page, and what I measured in production.</p></div>
 </section>
-<!-- toc:start --><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#feat-title">What it does</a></li><li><a href="#diagram-title">Architecture diagram</a></li><li><a href="#arch-title">Architecture: from a laptop to the cloud, for $0</a></li><li><a href="#flow-title">How a message gets answered</a></li><li><a href="#guard-title">Guardrails: layered, cheap first</a></li><li><a href="#xray-title">X-ray: how Kai thinks</a></li><li><a href="#eval-title">Measuring quality: the eval suite</a></li><li><a href="#perf-title">What free costs</a></li><li><a href="#sec-title">Security and privacy</a></li><li><a href="#tech-title">Stack and process</a></li><li><a href="#shots-title">Screenshots</a></li><li><a href="#learn-title">What I learned</a></li></ol></nav><script>(function follow() {
-  if (document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', follow);
-  const links = [...document.querySelectorAll('.toc a[href^="#"]')];
-  const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
-  if (!targets.length) return;
-  const mark = () => {
-    let cur = targets[0];
-    for (const t of targets) if (t.getBoundingClientRect().top < 140) cur = t;
-    for (const a of links) a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
-  };
-  addEventListener('scroll', mark, { passive: true });
-  mark();
-})()</script><!-- toc:end -->
 <section class="section" aria-labelledby="feat-title"><div class="section-heading"><h2 id="feat-title">What it does</h2></div>
 <div class="feature-grid"><div><h3>Answers from the CV only</h3><p>Rules keep answers within the CV, documents and portfolio. When something isn’t there, Kai says so and gives the closest related detail.</p></div><div><h3>Knows which page you’re on</h3><p>Ask “what does this project use?” on a project page and Kai answers about that project. The server reads the page itself, from my domain only.</p></div><div><h3>Call booking</h3><p>Kai shows free times from my Google Calendar. The visitor picks one, leaves a name and email, and a Google Meet invite goes out.</p></div><div><h3>Layered guardrails</h3><p>Fixed patterns, an AI read of intent, vector matching against attack examples, a per-sentence output check, and an AI re-read when a turn looks suspicious.</p></div><div><h3>Public X-ray</h3><p>Anyone can watch each step Kai takes on a question, live, as pictures rather than text. Model names and hardware are for the admin only.</p></div><div><h3>Feels like a chat app</h3><p>Sent / Seen, unread badge, batching of quick messages, auto-scroll, suggested next questions, and a welcome back for returning visitors.</p></div><div><h3>Reply cache</h3><p>A chat that went word for word like an earlier one today gets the already-checked reply, with no model call.</p></div><div><h3>Admin console</h3><p>Chats, leads, bookings, rules, skills, prompts, documents, model provider, a guardrail chart and a review queue.</p></div></div>
 </section>

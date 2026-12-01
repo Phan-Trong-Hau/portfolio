@@ -38,19 +38,6 @@
 <div class="stat"><b>0,907</b><span>recall của luật chất lượng trên biến thể lỗi chưa gặp. Mục tiêu là 0,95, nên chỉ tiêu này chưa đạt</span></div>
 </div>
 <div class="prose"><p>Toàn bộ dữ liệu pipeline là <strong>dữ liệu tổng hợp</strong>, do bộ sinh của mình tạo với seed cố định. Đáp án được ghi ra một thư mục riêng để test chấm dựa vào đó. Bộ dữ liệu công khai OULAD (CC BY 4.0) chỉ dùng để profiling và thử Parquet. Mọi thứ chạy trên một laptop dùng chung, 15 GB RAM, không có tài khoản cloud. Con số nào trên trang này cũng lấy từ một file kết quả hoặc một test trong repo, và đều có lệnh để chạy lại.</p></div></section>
-<!-- toc:start --><nav class="toc" aria-label="Trong trang này"><p class="toc-title">Trong trang này</p><ol><li><a href="#why-title">Vì sao lakehouse quan trọng với sản phẩm AI</a></li><li><a href="#arch-title">Kiến trúc</a></li><li><a href="#model-title">Mô hình dữ liệu</a></li><li><a href="#ingest-title">Nạp dữ liệu: đúng một lần trong thực tế</a></li><li><a href="#gw-title">Cổng SQL, từng bước</a></li><li><a href="#demo-title">Demo: phản hồi thật từ API</a></li><li><a href="#sem-title">Semantic layer và model cục bộ chỉ chọn tên</a></li><li><a href="#trust-title">Chất lượng, contract, lineage, đối sánh danh tính</a></li><li><a href="#erase-title">Xoá một người cho đúng nghĩa</a></li><li><a href="#base-title">Số đo mốc, và ý nghĩa của chúng</a></li><li><a href="#neg-title">Những gì chưa thành công</a></li><li><a href="#dec-title">Các quyết định thiết kế</a></li><li><a href="#test-title">Mình đã kiểm thử thế nào</a></li><li><a href="#diff-title">Nếu làm lại, mình sẽ làm khác</a></li><li><a href="#run-title">Tự chạy thử</a></li></ol></nav><script>(function follow() {
-  if (document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', follow);
-  const links = [...document.querySelectorAll('.toc a[href^="#"]')];
-  const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
-  if (!targets.length) return;
-  const mark = () => {
-    let cur = targets[0];
-    for (const t of targets) if (t.getBoundingClientRect().top < 140) cur = t;
-    for (const a of links) a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
-  };
-  addEventListener('scroll', mark, { passive: true });
-  mark();
-})()</script><!-- toc:end -->
 
 <section class="section" aria-labelledby="why-title"><div class="section-heading"><h2 id="why-title">Vì sao lakehouse quan trọng với sản phẩm AI</h2></div><div class="prose">
 <p>Một trợ lý AI trả lời câu “điểm trung bình môn AAA là bao nhiêu?” chỉ tốt khi ba thứ bên dưới ổn: dữ liệu phải <strong>đúng</strong>, người hỏi phải <strong>được phép</strong> xem, và phải <strong>giải thích được</strong> con số đến từ đâu. Người ta hay đổ lỗi cho model, nhưng theo mình thấy, sản phẩm AI thường hỏng ở ba chỗ này trước. Model có thể viết SQL hoàn hảo trên một bảng bị nạp hai lần, hoặc một bảng chứa sinh viên mà người hỏi không bao giờ được thấy.</p>

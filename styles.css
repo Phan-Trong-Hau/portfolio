@@ -453,7 +453,7 @@ img.lb-zoom{cursor:zoom-in}.portrait img.lb-zoom{transition:transform .2s}.portr
 @media(prefers-reduced-motion:reduce){.lb{animation:none}}
 @media(max-width:700px){.lb{padding:56px 10px 16px}.lb img{max-width:100%}}
 /* Reading layout for project pages and blog posts: a centered column of large text, narrower than the images */
-main:has(.project-hero) .section>.section-heading,main:has(.project-hero) .section>.prose,main:has(.project-hero) .section>div>.prose,main:has(.project-hero) .section>.note-box,main:has(.project-hero) .section>.tech-list,main:has(.project-hero) .section>.steps,main:has(.project-hero) .section>.feature-grid,main:has(.project-hero) [class$="-toc"]{max-width:860px;margin-left:auto;margin-right:auto}
+main:has(.project-hero) .section>.section-heading,main:has(.project-hero) .section>.prose,main:has(.project-hero) .section>div>.prose,main:has(.project-hero) .section>.note-box,main:has(.project-hero) .section>.tech-list,main:has(.project-hero) .section>.steps,main:has(.project-hero) .section>.feature-grid{max-width:860px;margin-left:auto;margin-right:auto}
 main:has(.project-hero) .section .prose p,main:has(.project-hero) .section .prose li,main:has(.project-hero) .steps li,main:has(.project-hero) .tech-list li,main:has(.project-hero) .note-box{font-size:18px;line-height:1.8}
 main:has(.project-hero) .section .prose p{color:#374151}
 main:has(.project-hero) .feature-grid p{font-size:16.5px;line-height:1.75}
@@ -463,31 +463,3 @@ main:has(.project-hero) .section figure figcaption{max-width:860px;margin:14px a
 .article-body{font-size:18px;line-height:1.85}
 @media(min-width:701px){main:has(.project-hero) .section .prose p,main:has(.project-hero) .section .prose li,main:has(.project-hero) .steps li,main:has(.project-hero) .tech-list li span,main:has(.project-hero) .note-box,main:has(.project-hero) .feature-grid p,main:has(.project-hero) .section figure figcaption,.article-body p,.article-body li,.article-body figcaption{text-align:justify;text-justify:inter-word}}
 @media(max-width:700px){main:has(.project-hero) .section .prose p,main:has(.project-hero) .section .prose li,main:has(.project-hero) .steps li,main:has(.project-hero) .tech-list li,main:has(.project-hero) .note-box{font-size:16.5px;line-height:1.75}.article-body{font-size:17px}}
-/* "On this page" (tools/toc.mjs) */
-.toc{max-width:860px;margin:8px auto 36px;padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:10px}
-.toc-title{margin:0 0 10px;font-size:12px;letter-spacing:1.6px;font-weight:700;color:var(--muted);text-transform:uppercase}
-.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 24px;counter-reset:t}
-.toc li{counter-increment:t;font-size:14.5px;line-height:1.5;min-width:0;text-align:left}
-.toc li::before{content:counter(t,decimal-leading-zero);color:var(--accent);font-weight:700;font-size:12px;margin-right:8px;font-variant-numeric:tabular-nums}
-.toc a{color:var(--text);text-decoration:none}
-.toc a:hover{color:var(--accent)}
-.article-body .toc{margin:0 0 32px}
-.article-body .toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:700px){.toc ol,.article-body .toc ol{grid-template-columns:1fr}.toc li{font-size:15px}}
-.article-body .toc p.toc-title{margin:0 0 10px;font-size:12px;line-height:1.4;text-align:left}
-.article-body .toc li{margin:0;line-height:1.5;font-size:14.5px}
-/* Sticky sidebar table of contents on wide screens: the content stays centered on the page; the table of contents sits in the left margin (an empty column of the same width on the right keeps it centered) */
-.toc a.active{color:var(--accent);font-weight:650}
-@media(min-width:1400px){
-  main.container:has(>.toc),main.container:has(.article>.toc){width:min(1612px,calc(100% - 48px))}
-  main:has(>.toc){display:grid;grid-template-columns:minmax(0,210px) minmax(0,1120px) minmax(0,210px);column-gap:36px;justify-content:center;align-items:start}
-  main:has(>.toc)>*{grid-column:2}
-  .article:has(>.toc){max-width:none;display:grid;grid-template-columns:minmax(0,210px) minmax(0,860px) minmax(0,210px);column-gap:36px;justify-content:center;align-items:start}
-  .article:has(>.toc)>*{grid-column:2}
-  main:has(>.toc)>.toc,.article:has(>.toc)>.toc{grid-column:1;grid-row:1/span 400;position:sticky;top:96px;margin:0;padding:0 0 0 2px;border:0;background:none;max-height:calc(100vh - 120px);overflow:auto}
-  .toc ol,.article-body .toc ol{display:block;border-left:2px solid var(--line)}
-  .toc li{margin:0;padding:5px 0 5px 14px;font-size:13.5px;line-height:1.45}
-  .toc li::before{display:none}
-  .toc a.active{position:relative}
-  .toc a.active::before{content:"";position:absolute;left:-16px;top:-5px;bottom:-5px;width:2px;background:var(--accent)}
-}
