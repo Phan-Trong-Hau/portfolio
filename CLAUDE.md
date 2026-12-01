@@ -63,7 +63,7 @@ The table of contents is added by the build when a post has 4 or more `##` secti
 - project pages with 6 or more sections after the opening one: placed right after the opening section;
 - blog posts with 4 or more `##` sections: placed before the article body.
 
-On screens 1200px and wider it is a sticky sidebar in its own column to the left of the content (the text keeps its 860px and images their full width), following the reader and highlighting the current section; on smaller screens it is a box above the text.
+On screens 1400px and wider it is a sticky sidebar in the left margin; the content stays centered on the page (an empty column of the same width on the right balances it). It follows the reader and highlights the current section. On smaller screens it is a box above the text.
 
 Never write a table of contents by hand, and never remove the `<!-- toc:start --><!-- toc:end -->` it writes.
 
