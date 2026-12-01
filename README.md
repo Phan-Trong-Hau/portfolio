@@ -62,3 +62,7 @@ Every page shares one footer (contact icons: email, phone, Zalo, LinkedIn, GitHu
 Contributions are attributed to the relevant employment context. Product links may require authentication. Education dates follow the CV.
 
 Repository visibility is private. No website hosting is configured.
+
+## Image preview
+
+`tools/lightbox.mjs` is the one image preview used on every page (the footer includes it). Images in `<main>` and blog posts open in it automatically, except images inside cards or links to pages. Add `data-zoom` to an `<img>` to opt in anywhere (the home portrait does), or `data-no-zoom` / `.no-zoom` to opt out. Styles are the `.lb*` rules in `styles.css`.
