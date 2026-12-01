@@ -476,3 +476,17 @@ main:has(.project-hero) .section figure figcaption{max-width:860px;margin:14px a
 @media(max-width:700px){.toc ol,.article-body .toc ol{grid-template-columns:1fr}.toc li{font-size:15px}}
 .article-body .toc p.toc-title{margin:0 0 10px;font-size:12px;line-height:1.4;text-align:left}
 .article-body .toc li{margin:0;line-height:1.5;font-size:14.5px}
+/* Sticky sidebar table of contents on wide screens */
+.toc a.active{color:var(--accent);font-weight:650}
+@media(min-width:1200px){
+  main:has(>.toc){display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:44px;align-items:start}
+  main:has(>.toc)>*{grid-column:2}
+  main:has(>.toc)>.toc,.article:has(>.toc)>.toc{grid-column:1;grid-row:1/span 400;position:sticky;top:96px;margin:0;padding:0 0 0 2px;border:0;background:none;max-height:calc(100vh - 120px);overflow:auto}
+  .article:has(>.toc){max-width:1120px;display:grid;grid-template-columns:210px minmax(0,860px);column-gap:50px;align-items:start}
+  .article:has(>.toc)>*{grid-column:2}
+  .toc ol,.article-body .toc ol{display:block;border-left:2px solid var(--line)}
+  .toc li{margin:0;padding:5px 0 5px 14px;font-size:13.5px;line-height:1.45}
+  .toc li::before{display:none}
+  .toc a.active{position:relative}
+  .toc a.active::before{content:"";position:absolute;left:-16px;top:-5px;bottom:-5px;width:2px;background:var(--accent)}
+}

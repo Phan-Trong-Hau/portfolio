@@ -4,7 +4,9 @@
 // - Project page: lists the content sections after the first one ("At a glance"), skipping the
 //   contact/link boxes at the end. It goes right after that first section. Shown when there are
 //   at least PROJECT_MIN entries.
-// - Blog post: lists the post's <h2>s, after the opening paragraph(s). Shown from POST_MIN.
+// - Blog post: lists the post's <h2>s, placed before the article body. Shown from POST_MIN.
+// On wide screens (styles.css, >= 1200px) it becomes a sticky sidebar on the left that follows the
+// reader and highlights the section being read; on smaller screens it is a box above the text.
 // - A long heading can set a shorter label: <h2 id="x" data-toc="Short label">.
 
 import fs from 'node:fs';
@@ -27,11 +29,26 @@ function headings(html) {
   return out;
 }
 
+/** Runs in the browser: marks the link of the section being read. */
+function follow() {
+  if (document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', follow);
+  const links = [...document.querySelectorAll('.toc a[href^="#"]')];
+  const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (!targets.length) return;
+  const mark = () => {
+    let cur = targets[0];
+    for (const t of targets) if (t.getBoundingClientRect().top < 140) cur = t;
+    for (const a of links) a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+}
+
 function nav(items, lang) {
   const title = lang === 'vi' ? 'Trong trang này' : 'On this page';
   return `<!-- toc:start --><nav class="toc" aria-label="${title}"><p class="toc-title">${title}</p><ol>`
     + items.map((h) => `<li><a href="#${h.id}">${esc(h.label)}</a></li>`).join('')
-    + `</ol></nav><!-- toc:end -->\n`;
+    + `</ol></nav><script>(${follow.toString()})()</script><!-- toc:end -->\n`;
 }
 
 function projectPage(file, lang) {
@@ -61,10 +78,8 @@ function postPage(file, lang) {
   const close = s.indexOf('</div>\n', open);
   const items = headings(s.slice(open, close));
   if (items.length >= POST_MIN) {
-    // After the opening paragraph(s), right before the first section.
-    const firstH2 = s.indexOf('<h2', open);
-    const at = firstH2 > 0 && firstH2 < close ? firstH2 : open + '<div class="article-body">'.length;
-    s = s.slice(0, at) + nav(items, lang) + s.slice(at);
+    // A sibling of the article body: a sidebar on wide screens, a box above the text otherwise.
+    s = s.slice(0, open) + nav(items, lang) + s.slice(open);
   }
   fs.writeFileSync(file, s);
   return items.length >= POST_MIN;

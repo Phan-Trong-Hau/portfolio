@@ -27,10 +27,22 @@
 <main class="container" id="home">
 <div class="topbar"><a class="back" href="../">← All posts</a></div>
 <article class="article" aria-labelledby="post-title"><header class="article-head"><p class="post-meta"><time datetime="2026-11-12">Nov 12, 2026</time> · 6 min read</p><h1 id="post-title">Using AI to find a security hole in MCP tools on GCP: humans ask the right question, AI does the rest</h1><p class="intro-text">A vulnerability that leaked GCP access tokens sat in plain sight. Why nobody saw it, and how I worked with AI to find it.</p><ul class="chips"><li>#ai</li><li>#security</li><li>#mcp</li><li>#gcp</li></ul></header>
+<!-- toc:start --><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#background-ai-agents-tools-and-a-quot-custom-api-quot-feature">Background: AI agents, tools, and a &quot;Custom API&quot; feature</a></li><li><a href="#why-did-nobody-find-it">Why did nobody find it?</a></li><li><a href="#the-human-question-quot-whose-identity-does-this-tool-run-as-quot">The human question: &quot;Whose identity does this tool run as?&quot;</a></li><li><a href="#ai-does-the-rest">AI does the rest</a></li><li><a href="#how-to-fix-this-class-of-vulnerability">How to fix this class of vulnerability</a></li><li><a href="#what-i-took-away">What I took away</a></li></ol></nav><script>(function follow() {
+  if (document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', follow);
+  const links = [...document.querySelectorAll('.toc a[href^="#"]')];
+  const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (!targets.length) return;
+  const mark = () => {
+    let cur = targets[0];
+    for (const t of targets) if (t.getBoundingClientRect().top < 140) cur = t;
+    for (const a of links) a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+})()</script><!-- toc:end -->
 <div class="article-body"><p>The most dangerous vulnerability I&#39;ve ever found wasn&#39;t hidden in some obscure piece of code. It sat in a feature everyone knew about, one that had passed review, passed testing, and was used by customers every day. Nobody saw it, not because people were careless, but because <strong>every part of the system was correct on its own</strong>.</p>
 <p>This post is about how I found it with AI. My biggest lesson: AI reads code far faster than I do, but <strong>the right question still has to come from a human</strong>.</p>
 <p><em>The vulnerability has been fixed. I&#39;ve left out the company name and any details that could identify the system, and I only describe it at the level of principle.</em></p>
-<!-- toc:start --><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#background-ai-agents-tools-and-a-quot-custom-api-quot-feature">Background: AI agents, tools, and a &quot;Custom API&quot; feature</a></li><li><a href="#why-did-nobody-find-it">Why did nobody find it?</a></li><li><a href="#the-human-question-quot-whose-identity-does-this-tool-run-as-quot">The human question: &quot;Whose identity does this tool run as?&quot;</a></li><li><a href="#ai-does-the-rest">AI does the rest</a></li><li><a href="#how-to-fix-this-class-of-vulnerability">How to fix this class of vulnerability</a></li><li><a href="#what-i-took-away">What I took away</a></li></ol></nav><!-- toc:end -->
 <h2 id="background-ai-agents-tools-and-a-quot-custom-api-quot-feature"><a class="anchor" href="#background-ai-agents-tools-and-a-quot-custom-api-quot-feature" aria-hidden="true">#</a>Background: AI agents, tools, and a &quot;Custom API&quot; feature</h2>
 <p>The system had AI agents that used tools, MCP style: the agent receives a question, decides which tool to call, reads the result, and answers the user. The tools ran on the company&#39;s GCP infrastructure.</p>
 <p>One of them was very popular: <strong>Custom API</strong>. Users configured a URL themselves, and the agent would call it when needed, for example to look up an order or fetch customer details from their own systems. A flexible feature, exactly what customers wanted.</p>

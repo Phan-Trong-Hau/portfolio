@@ -27,9 +27,21 @@
 <main class="container" id="home">
 <div class="topbar"><a class="back" href="../">← Tất cả bài viết</a></div>
 <article class="article" aria-labelledby="post-title"><header class="article-head"><p class="post-meta"><time datetime="2026-11-12">12 tháng 11, 2026</time> · 6 phút đọc</p><h1 id="post-title">Tự hỏi để tự học: một bức hình MVP và những bài học chỉ đúng trong một phạm vi</h1><p class="intro-text">Mình có rất nhiều thắc mắc về thế giới này. Đây là cách mình biến chúng thành bài học, qua một ví dụ rất quen trong product thinking.</p><ul class="chips"><li>#tu-hoc</li><li>#tu-duy</li><li>#product</li></ul></header>
+<!-- toc:start --><nav class="toc" aria-label="Trong trang này"><p class="toc-title">Trong trang này</p><ol><li><a href="#buc-hinh-ve-mvp">Bức hình về MVP</a></li><li><a href="#cau-hoi-dau-tien-lieu-no-co-sai">Câu hỏi đầu tiên: liệu nó có sai?</a></li><li><a href="#cau-hoi-thu-hai-tai-sao-nguoi-ta-lai-day-dieu-nay">Câu hỏi thứ hai: tại sao người ta lại dạy điều này?</a></li><li><a href="#cham-lai-mot-nhip">Chậm lại một nhịp</a></li><li><a href="#bai-hoc-lon-hon-dung-trong-mot-pham-vi">Bài học lớn hơn: đúng trong một phạm vi</a></li><li><a href="#cach-minh-di-tim-cau-tra-loi">Cách mình đi tìm câu trả lời</a></li><li><a href="#thoi-quen-nay-theo-minh-vao-cong-viec">Thói quen này theo mình vào công việc</a></li><li><a href="#ket">Kết</a></li></ol></nav><script>(function follow() {
+  if (document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', follow);
+  const links = [...document.querySelectorAll('.toc a[href^="#"]')];
+  const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (!targets.length) return;
+  const mark = () => {
+    let cur = targets[0];
+    for (const t of targets) if (t.getBoundingClientRect().top < 140) cur = t;
+    for (const a of links) a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+})()</script><!-- toc:end -->
 <div class="article-body"><p>Mình là người có rất nhiều thắc mắc. Về code, về sản phẩm, và về đủ thứ khác trong thế giới này. Lâu dần mình nhận ra cách mình học không bắt đầu từ việc ghi nhớ đáp án, mà từ việc <strong>tự đặt câu hỏi cho chính điều mình đang được dạy</strong>.</p>
 <p>Bài này kể lại một lần như vậy, khi mình đang học về product thinking.</p>
-<!-- toc:start --><nav class="toc" aria-label="Trong trang này"><p class="toc-title">Trong trang này</p><ol><li><a href="#buc-hinh-ve-mvp">Bức hình về MVP</a></li><li><a href="#cau-hoi-dau-tien-lieu-no-co-sai">Câu hỏi đầu tiên: liệu nó có sai?</a></li><li><a href="#cau-hoi-thu-hai-tai-sao-nguoi-ta-lai-day-dieu-nay">Câu hỏi thứ hai: tại sao người ta lại dạy điều này?</a></li><li><a href="#cham-lai-mot-nhip">Chậm lại một nhịp</a></li><li><a href="#bai-hoc-lon-hon-dung-trong-mot-pham-vi">Bài học lớn hơn: đúng trong một phạm vi</a></li><li><a href="#cach-minh-di-tim-cau-tra-loi">Cách mình đi tìm câu trả lời</a></li><li><a href="#thoi-quen-nay-theo-minh-vao-cong-viec">Thói quen này theo mình vào công việc</a></li><li><a href="#ket">Kết</a></li></ol></nav><!-- toc:end -->
 <h2 id="buc-hinh-ve-mvp"><a class="anchor" href="#buc-hinh-ve-mvp" aria-hidden="true">#</a>Bức hình về MVP</h2>
 <p>Nếu bạn từng học về khởi nghiệp hay làm sản phẩm, chắc bạn đã gặp bức hình này:</p>
 <p><figure><img src="mvp.webp" alt="Hai cách xây dựng MVP: hàng trên làm từng bộ phận của ô tô, hàng dưới làm ván trượt, scooter, xe đạp, xe máy rồi mới tới ô tô" loading="lazy"><figcaption>Cách xây dựng một MVP. Nguồn: engineerbabu.com</figcaption></figure></p>

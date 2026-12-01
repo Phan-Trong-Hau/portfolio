@@ -61,7 +61,9 @@ The table of contents is added by the build when a post has 4 or more `##` secti
 
 `tools/toc.mjs` builds "On this page / Trong trang này" from the `<h2 id>` headings, on every build:
 - project pages with 6 or more sections after the opening one: placed right after the opening section;
-- blog posts with 4 or more `##` sections: after the opening paragraph, before the first section.
+- blog posts with 4 or more `##` sections: placed before the article body.
+
+On screens 1200px and wider it is a sticky sidebar on the left that follows the reader and highlights the current section; on smaller screens it is a box above the text.
 
 Never write a table of contents by hand, and never remove the `<!-- toc:start --><!-- toc:end -->` it writes.
 
@@ -70,3 +72,7 @@ Never write a table of contents by hand, and never remove the `<!-- toc:start --
 1. `node tools/build-blog.mjs` (without `--drafts` before committing).
 2. Open the page in both languages at 1280px and 390px wide: no horizontal scroll, no broken images, the table of contents links work, diagrams readable on a phone.
 3. Re-read the numbers against the repo once.
+
+## Publishing
+
+Work on `main` and push straight to production; the owner reviews on the live site. Don't create draft branches, preview deployments or pull requests for content changes.
