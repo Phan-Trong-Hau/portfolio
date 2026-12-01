@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fafafa"><title>Page not found — Phan Trong Hau</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<style>
+.nf{min-height:calc(100vh - 140px);display:flex;align-items:center;padding:48px 0}
+.nf-inner{max-width:680px}
+.nf-code{font-size:15px;letter-spacing:3px;font-weight:700;color:var(--accent);margin:0 0 14px}
+.nf h1{font-size:52px;line-height:1.15;letter-spacing:-1.5px;margin:0 0 16px}
+.nf p{font-size:19px;line-height:1.7;color:#4b5563;margin:0 0 30px}
+.nf-links{display:flex;flex-wrap:wrap;gap:12px}
+.nf-links a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:15px;color:var(--text);text-decoration:none}
+.nf-links a:hover{border-color:var(--accent);color:var(--accent)}
+.nf-links a.primary{background:var(--text);border-color:var(--text);color:#fff}
+.nf-links a.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.nf-art{font-size:150px;font-weight:800;letter-spacing:-6px;line-height:1;color:#e4e9f4;margin:0 0 8px;user-select:none}
+.nf-top{display:flex;justify-content:space-between;align-items:center;height:76px}
+.nf-brand{font-size:18px;font-weight:650;color:var(--text);text-decoration:none}.nf-brand span{color:var(--accent)}
+.nf-top .lang{display:flex;gap:14px;padding:0;font-size:13px}
+@media(max-width:700px){.nf h1{font-size:36px}.nf p{font-size:17px}.nf-art{font-size:96px;letter-spacing:-4px}.nf-links a{flex:1 1 auto;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="nf-top"><a class="nf-brand" href="/" data-home>Hau<span>.</span></a><nav class="lang" aria-label="Language"><a href="/" lang="en" data-lang="en">EN</a><a href="/vi/" lang="vi" data-lang="vi">VI</a></nav></header>
+<main class="nf">
+<div class="nf-inner">
+<div class="nf-art" aria-hidden="true">404</div>
+<div class="nf-code" data-t="code">PAGE NOT FOUND</div>
+<h1 data-t="title">This page doesn’t exist.</h1>
+<p data-t="body">It may have moved, or the link has a typo. Here are a few places to go instead.</p>
+<div class="nf-links">
+<a class="primary" href="/" data-t="home" data-href="home">Go to the home page</a>
+<a href="/projects/" data-t="projects" data-href="projects">Projects</a>
+<a href="/blog/" data-t="blog" data-href="blog">Writing</a>
+<a href="/cv" data-t="cv">CV</a>
+</div>
+</div>
+</main>
+</div>
+<script>
+(function(){
+  var vi = /^\/vi(\/|$)/.test(location.pathname);
+  var T = vi ? {
+    code:'KHÔNG TÌM THẤY TRANG', title:'Trang này không tồn tại.',
+    body:'Có thể trang đã được chuyển đi, hoặc đường dẫn bị gõ sai. Bạn có thể xem tiếp ở đây:',
+    home:'Về trang chủ', projects:'Dự án', blog:'Bài viết', cv:'CV', doc:'Không tìm thấy trang — Phan Trọng Hậu'
+  } : null;
+  var base = vi ? '/vi/' : '/';
+  document.querySelectorAll('[data-href]').forEach(function(a){
+    var k = a.getAttribute('data-href'); a.href = base + (k === 'home' ? '' : k + '/');
+  });
+  document.querySelector('[data-home]').href = base;
+  document.querySelectorAll('[data-lang]').forEach(function(a){
+    if (a.getAttribute('data-lang') === (vi ? 'vi' : 'en')) a.setAttribute('aria-current', 'page');
+  });
+  if (!T) return;
+  document.documentElement.lang = 'vi';
+  document.title = T.doc;
+  document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = T[el.getAttribute('data-t')]; });
+})();
+</script>
+</body>
+</html>
