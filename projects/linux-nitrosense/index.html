@@ -80,12 +80,11 @@
 
   const open = (img) => {
     opener = document.activeElement;
-    const caption = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || '';
     box = document.createElement('div');
     box.className = 'lb';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', img.alt || caption || 'Image');
+    box.setAttribute('aria-label', img.alt || 'Image');
     const big = new Image();
     big.src = largest(img);
     big.alt = img.alt || '';
@@ -95,12 +94,6 @@
     x.setAttribute('aria-label', document.documentElement.lang === 'vi' ? 'Đóng' : 'Close');
     x.textContent = '×';
     box.append(big, x);
-    if (caption) {
-      const p = document.createElement('p');
-      p.className = 'lb-cap';
-      p.textContent = caption;
-      box.append(p);
-    }
     box.addEventListener('click', (e) => { if (e.target !== big) close(); });
     document.body.append(box);
     document.documentElement.classList.add('lb-open');

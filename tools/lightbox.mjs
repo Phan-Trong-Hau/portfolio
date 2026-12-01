@@ -5,7 +5,7 @@
 //   - images inside <main> or .article-body (project pages, blog posts), unless they sit in a
 //     card or other link to a page, or carry data-no-zoom / .no-zoom (opt out).
 // The preview shows the largest version available: the image the wrapping <a> points to,
-// else the widest srcset candidate, else the current source. The figure's caption goes under it.
+// else the widest srcset candidate, else the current source. Captions stay on the page only.
 // Close with ×, a click outside the image, or Escape. Styles: `.lb*` in styles.css.
 
 function client() {
@@ -50,12 +50,11 @@ function client() {
 
   const open = (img) => {
     opener = document.activeElement;
-    const caption = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || '';
     box = document.createElement('div');
     box.className = 'lb';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', img.alt || caption || 'Image');
+    box.setAttribute('aria-label', img.alt || 'Image');
     const big = new Image();
     big.src = largest(img);
     big.alt = img.alt || '';
@@ -65,12 +64,6 @@ function client() {
     x.setAttribute('aria-label', document.documentElement.lang === 'vi' ? 'Đóng' : 'Close');
     x.textContent = '×';
     box.append(big, x);
-    if (caption) {
-      const p = document.createElement('p');
-      p.className = 'lb-cap';
-      p.textContent = caption;
-      box.append(p);
-    }
     box.addEventListener('click', (e) => { if (e.target !== big) close(); });
     document.body.append(box);
     document.documentElement.classList.add('lb-open');
