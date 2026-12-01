@@ -24,7 +24,7 @@ export function syncHomeExtras(ROOT, postCount) {
     const heads = lang === 'vi' ? ['Dự án nổi bật', 'Bài viết mới'] : ['Featured projects', 'Latest writing'];
     s = s.replace(/(<h2 id="projects-title">)[\s\S]*?<\/h2>/, `$1${heads[0]}</h2>`);
     s = s.replace(/(<h2 id="blog-home-title">)[\s\S]*?<\/h2>/, `$1${heads[1]}</h2>`);
-    const count = n => ` <span class="see-all-count">${n}</span>`;
+    const count = n => ` (${n})`;
     const all = lang === 'vi' ? ['Tất cả dự án', 'Tất cả bài viết'] : ['All projects', 'All posts'];
     s = s.replace(/(<a class="see-all" href="projects\/">)[\s\S]*?(<\/a>)/, `$1${all[0]}${count(projects)} →$2`);
     s = s.replace(/(<a class="see-all" href="blog\/">)[\s\S]*?(<\/a>)/, `$1${all[1]}${count(posts)} →$2`);
