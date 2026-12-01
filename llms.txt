@@ -30,7 +30,7 @@
 - [Lofi Panel](https://www.phantronghau.com/projects/lofi-panel/): A tiny lofi and ambient radio that lives in the Linux top panel, with a dancing pixel cat and 15 curated 24/7 stations.
 - [Mini Inference Engine](https://www.phantronghau.com/projects/mini-inference-engine/): An LLM inference server written from scratch down to the CUDA kernels: paged KV cache, continuous batching, INT8/INT4 and an OpenAI-compatible API, on a 4 GB GTX 1650.
 - [Mysheo Flex](https://www.phantronghau.com/projects/mysheo-flex/): Campaign landing pages for Mysheo’s English courses, built from scratch and shipped with a team of three.
-- [Mysheo Study](https://www.phantronghau.com/projects/mysheo-study/): A learning management system for Mysheo’s online English classes, taken from scratch to production with a team of seven.
+- [Mysheo Study](https://www.phantronghau.com/projects/mysheo-study/): The learning management system for Mysheo’s online English classes, built from zero to production by a team of seven; I worked on both the frontend and the backend.
 - [Sen Xanh](https://www.phantronghau.com/projects/sen-xanh/): The website and CMS for Sen Xanh, a life-skills training center for kids and teens aged 6 to 18.
 - [Tạo QR Online](https://www.phantronghau.com/projects/taoqr-online/): A free QR code generator and scanner that runs in the browser: links, Wi-Fi, contact cards, and VietQR bank payments.
 - [Tính Điểm Online](https://www.phantronghau.com/projects/tinhdiem-online/): Tính Điểm Online: a free grade and GPA calculator for Vietnamese students that started as my own pain point and now gets 2,500+ visits a month.
