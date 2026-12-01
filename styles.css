@@ -446,3 +446,12 @@ html.kx-lock,html.kx-lock body{overflow:hidden}
 .demo-shot figcaption{font-size:14px;line-height:1.7;margin-top:12px}
 .code-block{background:#0f1419;color:#d6dde6;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6;margin:0}
 .code-block code{background:none;padding:0;font-size:13.5px;color:inherit;white-space:pre}
+img.lb-zoom{cursor:zoom-in}
+.lb-open,.lb-open body{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:2147483647;background:rgba(10,12,16,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 24px 24px;gap:14px;animation:lb-in .18s ease-out;cursor:zoom-out}
+.lb img{max-width:min(96vw,2000px);max-height:calc(100vh - 140px);width:auto;height:auto;object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4);cursor:default}
+.lb-x{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#1f2328;font-size:24px;line-height:1;cursor:pointer}
+.lb-cap{max-width:860px;margin:0;color:#e6edf3;font-size:14px;line-height:1.6;text-align:center;max-height:20vh;overflow:auto}
+@keyframes lb-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.lb{animation:none}}
+@media(max-width:700px){.lb{padding:56px 10px 16px}.lb img{max-width:100%}}
