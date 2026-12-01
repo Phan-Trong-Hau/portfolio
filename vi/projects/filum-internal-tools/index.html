@@ -34,7 +34,12 @@
     }
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('.lang a[lang], a[data-lang]');
-      if (a) try { localStorage.setItem('lang', a.getAttribute('lang') || a.getAttribute('data-lang')); } catch {}
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      try { localStorage.setItem('lang', a.getAttribute('lang') || a.getAttribute('data-lang')); } catch {}
+      // Switching language replaces this page in the history instead of adding one, so Back leaves
+      // the site rather than returning to the other language.
+      e.preventDefault();
+      location.replace(a.href + location.hash);
     });
   } catch {}
 })()</script>

@@ -110,7 +110,8 @@ function lastmod(ROOT, d) {
   } catch { return ''; }
 }
 // Remembers the language the visitor picked (EN/VI links in the top bar) in localStorage, and on
-// later visits opens the page in that language when the page has a version in it. Runs first in
+// later visits opens the page in that language when the page has a version in it. Switching
+// replaces the history entry, so Back does not bounce between languages. Runs first in
 // <head> so the wrong language never flashes. Crawlers have no saved choice, so they are unaffected.
 function langMemory() {
   try {
@@ -126,7 +127,12 @@ function langMemory() {
     }
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('.lang a[lang], a[data-lang]');
-      if (a) try { localStorage.setItem('lang', a.getAttribute('lang') || a.getAttribute('data-lang')); } catch {}
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      try { localStorage.setItem('lang', a.getAttribute('lang') || a.getAttribute('data-lang')); } catch {}
+      // Switching language replaces this page in the history instead of adding one, so Back leaves
+      // the site rather than returning to the other language.
+      e.preventDefault();
+      location.replace(a.href + location.hash);
     });
   } catch {}
 }
