@@ -463,3 +463,16 @@ main:has(.project-hero) .section figure figcaption{max-width:860px;margin:14px a
 .article-body{font-size:18px;line-height:1.85}
 @media(min-width:701px){main:has(.project-hero) .section .prose p,main:has(.project-hero) .section .prose li,main:has(.project-hero) .steps li,main:has(.project-hero) .tech-list li span,main:has(.project-hero) .note-box,main:has(.project-hero) .feature-grid p,main:has(.project-hero) .section figure figcaption,.article-body p,.article-body li,.article-body figcaption{text-align:justify;text-justify:inter-word}}
 @media(max-width:700px){main:has(.project-hero) .section .prose p,main:has(.project-hero) .section .prose li,main:has(.project-hero) .steps li,main:has(.project-hero) .tech-list li,main:has(.project-hero) .note-box{font-size:16.5px;line-height:1.75}.article-body{font-size:17px}}
+/* "On this page" (tools/toc.mjs) */
+.toc{max-width:860px;margin:8px auto 36px;padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.toc-title{margin:0 0 10px;font-size:12px;letter-spacing:1.6px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 24px;counter-reset:t}
+.toc li{counter-increment:t;font-size:14.5px;line-height:1.5;min-width:0;text-align:left}
+.toc li::before{content:counter(t,decimal-leading-zero);color:var(--accent);font-weight:700;font-size:12px;margin-right:8px;font-variant-numeric:tabular-nums}
+.toc a{color:var(--text);text-decoration:none}
+.toc a:hover{color:var(--accent)}
+.article-body .toc{margin:0 0 32px}
+.article-body .toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.toc ol,.article-body .toc ol{grid-template-columns:1fr}.toc li{font-size:15px}}
+.article-body .toc p.toc-title{margin:0 0 10px;font-size:12px;line-height:1.4;text-align:left}
+.article-body .toc li{margin:0;line-height:1.5;font-size:14.5px}

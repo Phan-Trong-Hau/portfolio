@@ -9,7 +9,7 @@ draft: true
 ---
 
 <!--
-Cách viết bài mới:
+Cách viết bài mới (cấu trúc chung của mọi bài: xem CLAUDE.md ở thư mục gốc):
 1. Copy cả thư mục _template thành content/blog/<ten-bai-viet>/ (chữ thường, không dấu, nối bằng gạch ngang).
    Tên thư mục chính là đường dẫn: /vi/blog/<ten-bai-viet>/
 2. Viết tiếng Việt trong vi.md. Muốn có bản tiếng Anh thì thêm en.md cùng thư mục (không bắt buộc).
