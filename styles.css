@@ -452,3 +452,14 @@ img.lb-zoom{cursor:zoom-in}.portrait img.lb-zoom{transition:transform .2s}.portr
 @keyframes lb-in{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.lb{animation:none}}
 @media(max-width:700px){.lb{padding:56px 10px 16px}.lb img{max-width:100%}}
+/* Reading layout for project pages and blog posts: a centered column of large text, narrower than the images */
+main:has(.project-hero) .section>.section-heading,main:has(.project-hero) .section>.prose,main:has(.project-hero) .section>div>.prose,main:has(.project-hero) .section>.note-box,main:has(.project-hero) .section>.tech-list,main:has(.project-hero) .section>.steps,main:has(.project-hero) .section>.feature-grid,main:has(.project-hero) [class$="-toc"]{max-width:860px;margin-left:auto;margin-right:auto}
+main:has(.project-hero) .section .prose p,main:has(.project-hero) .section .prose li,main:has(.project-hero) .steps li,main:has(.project-hero) .tech-list li,main:has(.project-hero) .note-box{font-size:18px;line-height:1.8}
+main:has(.project-hero) .section .prose p{color:#374151}
+main:has(.project-hero) .feature-grid p{font-size:16.5px;line-height:1.75}
+main:has(.project-hero) .feature-grid h3{font-size:18px}
+main:has(.project-hero) .section figure figcaption{max-width:860px;margin:14px auto 0;font-size:15px;line-height:1.7;color:var(--muted);text-align:left}
+.article{max-width:860px}
+.article-body{font-size:18px;line-height:1.85}
+@media(min-width:701px){main:has(.project-hero) .section .prose p,main:has(.project-hero) .section .prose li,main:has(.project-hero) .steps li,main:has(.project-hero) .tech-list li span,main:has(.project-hero) .note-box,main:has(.project-hero) .feature-grid p,main:has(.project-hero) .section figure figcaption,.article-body p,.article-body li,.article-body figcaption{text-align:justify;text-justify:inter-word}}
+@media(max-width:700px){main:has(.project-hero) .section .prose p,main:has(.project-hero) .section .prose li,main:has(.project-hero) .steps li,main:has(.project-hero) .tech-list li,main:has(.project-hero) .note-box{font-size:16.5px;line-height:1.75}.article-body{font-size:17px}}
