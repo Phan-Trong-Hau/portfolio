@@ -116,15 +116,20 @@ function lastmod(ROOT, d) {
 function langMemory() {
   try {
     const cur = document.documentElement.lang === 'vi' ? 'vi' : 'en';
-    const want = localStorage.getItem('lang');
-    if (want && want !== cur) {
+    // Opens the saved language's version of this page; false when there is nothing to do.
+    const follow = () => {
+      let want = null;
+      try { want = localStorage.getItem('lang'); } catch {}
+      if (!want || want === cur) return false;
       const alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
-      if (alt) {
-        const u = new URL(alt.href);
-        location.replace(u.pathname + location.search + location.hash);
-        return;
-      }
-    }
+      if (!alt) return false;
+      location.replace(new URL(alt.href).pathname + location.search + location.hash);
+      return true;
+    };
+    if (follow()) return;
+    // Back/forward can show this page from the browser's cache without running scripts again:
+    // check again whenever it is shown, in case the language was switched on another page.
+    addEventListener('pageshow', (e) => { if (e.persisted) follow(); });
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('.lang a[lang], a[data-lang]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
