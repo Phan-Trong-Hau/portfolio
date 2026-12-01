@@ -1,5 +1,5 @@
 // The first screen of the project and blog listings: one main item (large image, its text
-// right under it, no card) and up to three smaller ones stacked on the right. The rest of
+// right under it, no card) and up to four smaller ones stacked on the right. The rest of
 // the list follows below. `node tools/build-blog.mjs` builds both pages' highlights.
 
 import fs from 'node:fs';
@@ -28,7 +28,7 @@ const FILTER = `<script>(function(){var l=document.getElementById('project-list'
 const MARK = /<!-- highlight:start -->[\s\S]*?<!-- highlight:end -->\n?/;
 
 /** Projects shown in the highlight, main one first. */
-export const HIGHLIGHT_PROJECTS = ['kai', 'filum-cx', 'dh-2026', 'tinhdiem-online'];
+export const HIGHLIGHT_PROJECTS = ['kai', 'filum-cx', 'llm-gateway', 'dh-2026', 'tinhdiem-online'];
 
 /**
  * Builds the project listing's first screen from its own cards, drops the old hero and
