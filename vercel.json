@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/cv",
+      "destination": "https://cv.phantronghau.com",
+      "permanent": false
+    },
+    {
+      "source": "/cv/",
+      "destination": "https://cv.phantronghau.com",
+      "permanent": false
+    },
+    {
       "source": "/projects/cv-chatbot",
       "destination": "/projects/kai/",
       "permanent": true
@@ -24,16 +34,6 @@
       "source": "/xray",
       "destination": "https://kai.phantronghau.com/xray",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/cv",
-      "destination": "/assets/Phan_Trong_Hau_CV.pdf"
-    },
-    {
-      "source": "/cv/",
-      "destination": "/assets/Phan_Trong_Hau_CV.pdf"
     }
   ]
 }
