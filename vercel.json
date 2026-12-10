@@ -1,17 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "cv.phantronghau.com"
-        }
-      ],
-      "destination": "https://www.phantronghau.com/assets/Phan_Trong_Hau_CV.pdf",
-      "permanent": false
-    },
-    {
       "source": "/cv",
       "destination": "https://cv.phantronghau.com",
       "permanent": false
