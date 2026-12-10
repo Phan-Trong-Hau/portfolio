@@ -28,7 +28,7 @@ const FILTER = `<script>(function(){var l=document.getElementById('project-list'
 const MARK = /<!-- highlight:start -->[\s\S]*?<!-- highlight:end -->\n?/;
 
 /** Projects shown in the highlight, main one first. */
-export const HIGHLIGHT_PROJECTS = ['kai', 'filum-cx', 'llm-gateway', 'dh-2026', 'tinhdiem-online'];
+export const HIGHLIGHT_PROJECTS = ['kai', 'filum-cx', 'llm-gateway', 'dh-2026', 'mini-inference-engine'];
 
 /**
  * Builds the project listing's first screen from its own cards, drops the old hero and
