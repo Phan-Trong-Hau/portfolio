@@ -191,7 +191,7 @@
 .nav-progress span{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
 .intro{padding-top:40px}
 .ask-kai{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:#eef2fc;border:1px solid #d6e0f7;border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s;animation:kai-in .6s cubic-bezier(.16,1,.3,1)}
-.ask-kai span{display:inline-block;animation:kai-spark 2.4s ease-in-out infinite}
+.ask-kai span[aria-hidden]{display:inline-block;animation:kai-spark 2.4s ease-in-out infinite}
 .ask-kai:hover{background:#e3eafb;transform:translateY(-1px);box-shadow:0 6px 16px rgba(40,81,200,.14)}
 .ask-kai:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @keyframes kai-in{from{opacity:0;transform:translateY(6px)}}
@@ -203,7 +203,7 @@
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
 .reveal.revealed{opacity:1;transform:none}
 @media(max-width:700px){.topnav-inner{height:52px;gap:10px}.brand{display:none}.topnav .nav-links{gap:0;font-size:13px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;margin-right:auto}.topnav .nav-links::-webkit-scrollbar{display:none}.topnav .nav-links a{padding:5px 10px}.lang.lang-top{gap:10px;padding-left:12px;flex-shrink:0}.intro{padding-top:20px}.ask-kai{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.ask-kai,.ask-kai span{animation:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.ask-kai,.ask-kai span[aria-hidden]{animation:none}}
 
 /* shared footer */
 .site-footer{align-items:center;flex-wrap:wrap}
@@ -465,3 +465,4 @@ main:has(.project-hero) .section figure figcaption{max-width:860px;margin:14px a
 @media(max-width:700px){main:has(.project-hero) .section .prose p,main:has(.project-hero) .section .prose li,main:has(.project-hero) .steps li,main:has(.project-hero) .tech-list li,main:has(.project-hero) .note-box{font-size:16.5px;line-height:1.75}.article-body{font-size:17px}}
 /* Phones: the CTA above the fold, calmer hero sizes, no floating button over the text */
 @media(max-width:700px){.intro-copy{display:flex;flex-direction:column}.intro-copy .intro-links{order:1;margin:4px 0 22px}.intro-copy .intro-description{order:2}.intro h1{font-size:38px;letter-spacing:-1.4px}.intro-text{font-size:20px;line-height:1.5}.project-hero h1{font-size:34px;letter-spacing:-1.2px;line-height:1.15}.project-hero .intro-text{font-size:19px;line-height:1.55}.to-top{display:none}body{padding-bottom:84px}}
+.ask-short{display:none}@media(max-width:700px){.ask-full{display:none}.ask-short{display:inline}}
