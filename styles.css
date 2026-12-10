@@ -311,10 +311,10 @@ body:has(.highlight) .container,body:has(.highlight)>main{width:min(1280px,calc(
 /* Side items: thumbnail left, title + description right, spread over the main item's height */
 .hl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
 .hl-list li+li{padding-top:22px;border-top:1px solid var(--line)}
-.hl-side{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:start;color:inherit}
+.hl-side{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start;color:inherit}
 .hl-side:hover{text-decoration:none;color:inherit}
 .hl-thumb{border-radius:10px;overflow:hidden;background:#eef2fb;border:1px solid var(--line)}
-.hl-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.hl-thumb img{display:block;width:100%;height:auto;aspect-ratio:844/390;object-fit:cover;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .hl-side-text{display:flex;flex-direction:column;gap:8px}
 .hl-side-text h3{font-size:18px;line-height:1.35;margin:0}
 .hl-side-text p{margin:0;color:#374151;font-size:15.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
