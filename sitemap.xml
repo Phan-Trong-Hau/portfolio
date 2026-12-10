@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://www.phantronghau.com/projects/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/"/>
   </url>
@@ -89,6 +89,12 @@
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/khung-anh-dai-hoi/"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/khung-anh-dai-hoi/"/>
+  </url>
+  <url>
+    <loc>https://www.phantronghau.com/projects/label-guardian/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/label-guardian/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/label-guardian/"/>
   </url>
   <url>
     <loc>https://www.phantronghau.com/projects/linux-nitrosense/</loc>
@@ -176,7 +182,7 @@
   </url>
   <url>
     <loc>https://www.phantronghau.com/vi/projects/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/"/>
   </url>
@@ -233,6 +239,12 @@
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/khung-anh-dai-hoi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/khung-anh-dai-hoi/"/>
+  </url>
+  <url>
+    <loc>https://www.phantronghau.com/vi/projects/label-guardian/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/projects/label-guardian/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/projects/label-guardian/"/>
   </url>
   <url>
     <loc>https://www.phantronghau.com/vi/projects/linux-nitrosense/</loc>
