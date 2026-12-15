@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="4zWluxktiTapGxPk52J-zz-eBmtZgL09MhFLPgTqvlY">
+<meta name="description" content="A side-by-side look at a regular dense model and Qwen4-35B-A3B (MoE, hybrid attention, n-gram table, MTP), why it runs on personal machines, and what that changes for people who run AI infrastructure.">
+<meta name="theme-color" content="#fafafa"><title>Qwen4-35B-A3B: why a 35B model runs as fast as a 3B one — Phan Trong Hau</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../styles.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/">
+<link rel="alternate" hreflang="en" href="https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/"><link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/"><link rel="alternate" hreflang="x-default" href="https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Phan Trọng Hậu">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Phan Trọng Hậu">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:title" content="Qwen4-35B-A3B: why a 35B model runs as fast as a 3B one — Phan Trong Hau">
+<meta property="og:description" content="A side-by-side look at a regular dense model and Qwen4-35B-A3B (MoE, hybrid attention, n-gram table, MTP), why it runs on personal machines, and what that changes for people who run AI infrastructure.">
+<meta property="og:url" content="https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/">
+<meta property="og:image" content="https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/cover-og.jpg"><meta property="og:image:alt" content="Qwen4-35B-A3B: why a 35B model runs as fast as a 3B one — Phan Trong Hau">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Qwen4-35B-A3B: why a 35B model runs as fast as a 3B one — Phan Trong Hau"><meta name="twitter:description" content="A side-by-side look at a regular dense model and Qwen4-35B-A3B (MoE, hybrid attention, n-gram table, MTP), why it runs on personal machines, and what that changes for people who run AI infrastructure."><meta name="twitter:image" content="https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/cover-og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Qwen4-35B-A3B: why a 35B model runs as fast as a 3B one","description":"A side-by-side look at a regular dense model and Qwen4-35B-A3B (MoE, hybrid attention, n-gram table, MTP), why it runs on personal machines, and what that changes for people who run AI infrastructure.","image":"https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/cover-og.jpg","url":"https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/","mainEntityOfPage":"https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@id":"https://www.phantronghau.com/#person"},"publisher":{"@id":"https://www.phantronghau.com/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.phantronghau.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://www.phantronghau.com/blog/"},{"@type":"ListItem","position":3,"name":"Qwen4-35B-A3B: why a 35B model runs as fast as a 3B one","item":"https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/"}]},{"@type":"Person","name":"Phan Trọng Hậu","alternateName":"Phan Trong Hau","url":"https://www.phantronghau.com/","image":"https://www.phantronghau.com/assets/hau-960.jpg","jobTitle":"Software Engineer","email":"mailto:phantronghau.dev@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"sameAs":["https://www.linkedin.com/in/phan-trong-hau/","https://github.com/Phan-Trong-Hau","https://www.facebook.com/phantronghauJs"],"@id":"https://www.phantronghau.com/#person","givenName":"Hậu","familyName":"Phan","description":"Software Engineer in Ho Chi Minh City, Vietnam: full-stack development, system integrations and cloud (GCP, Vercel), now focusing on AI platform engineering. Formerly at Filum AI and Mysheo.","nationality":{"@type":"Country","name":"Vietnam"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Industrial University of Ho Chi Minh City"},{"@type":"CollegeOrUniversity","name":"VinUniversity"}],"hasOccupation":{"@type":"Occupation","name":"Software Engineer","occupationLocation":{"@type":"City","name":"Ho Chi Minh City"}},"knowsAbout":["Software Engineering","Full-stack development","Next.js","Node.js","Python","Google Cloud Platform","System integrations","AI agents","RAG","AI infrastructure","AI platform"]}]}</script>
+<script>(function langMemory() {
+  try {
+    const cur = document.documentElement.lang === 'vi' ? 'vi' : 'en';
+    // Opens the saved language's version of this page; false when there is nothing to do.
+    const follow = () => {
+      let want = null;
+      try { want = localStorage.getItem('lang'); } catch {}
+      if (!want || want === cur) return false;
+      const alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+      if (!alt) return false;
+      location.replace(new URL(alt.href).pathname + location.search + location.hash);
+      return true;
+    };
+    if (follow()) return;
+    // Back/forward can show this page from the browser's cache without running scripts again:
+    // check again whenever it is shown, in case the language was switched on another page.
+    addEventListener('pageshow', (e) => { if (e.persisted) follow(); });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('.lang a[lang], a[data-lang]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      try { localStorage.setItem('lang', a.getAttribute('lang') || a.getAttribute('data-lang')); } catch {}
+      // Switching language replaces this page in the history instead of adding one, so Back leaves
+      // the site rather than returning to the other language.
+      e.preventDefault();
+      location.replace(a.href + location.hash);
+    });
+  } catch {}
+})()</script>
+<!-- seo:end -->
+</head>
+<body>
+<!-- topnav:start --><header class="topnav"><div class="container topnav-inner"><a class="brand" href="../../" aria-label="Hau">Hau<span>.</span></a><nav class="nav-links" aria-label="Navigation"><a href="../../#work">Experience</a><a href="../../projects/">Projects</a><a href="../../blog/" aria-current="page">Writing</a><a href="#contact">Contact</a><span class="nav-ind" aria-hidden="true"></span></nav><nav class="lang lang-top" aria-label="Language"><a href="./" lang="en" aria-current="page">EN</a><a href="../../vi/blog/qwen4-35b-a3b-moe-vs-dense/" lang="vi">VI</a></nav></div><div class="nav-progress" aria-hidden="true"><span></span></div></header><script>(function(){var h=document.querySelector('.topnav');if(!h)return;var ind=h.querySelector('.nav-ind'),a=h.querySelector('.nav-links [aria-current]'),bar=h.querySelector('.nav-progress span');function place(){if(!a||!ind)return;ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+a.offsetLeft+'px)';ind.style.opacity=1}function scroll(){h.classList.toggle('scrolled',scrollY>4);var d=document.documentElement,m=d.scrollHeight-innerHeight;if(bar)bar.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'}place();scroll();addEventListener('resize',place);addEventListener('scroll',scroll,{passive:true})})()</script><!-- topnav:end -->
+<main class="container" id="home">
+<div class="topbar"><a class="back" href="../">← All posts</a></div>
+<article class="article" aria-labelledby="post-title"><header class="article-head"><p class="post-meta"><time datetime="2026-12-15">Dec 15, 2026</time> · 7 min read</p><h1 id="post-title">Qwen4-35B-A3B: why a 35B model runs as fast as a 3B one</h1><p class="intro-text">A side-by-side look at a regular dense model and Qwen4-35B-A3B (MoE, hybrid attention, n-gram table, MTP), why it runs on personal machines, and what that changes for people who run AI infrastructure.</p><ul class="chips"><li>#ai</li><li>#llm</li><li>#infra</li><li>#moe</li></ul></header>
+<div class="article-body"><p>In early December 2026, Qwen released Qwen4-35B-A3B under Apache 2.0. Within days, people running models locally were posting numbers from every kind of machine, from a 12GB RTX 3060 to an M5 Max Mac. What caught everyone&#39;s attention: a model whose quality competes with ~27B dense models generates text almost as fast as a 3B model. This post explains how, by putting it next to a regular dense model, and lists what people who run AI infrastructure should take from it.</p>
+<h2 id="reading-the-name-what-35b-a3b-means"><a class="anchor" href="#reading-the-name-what-35b-a3b-means" aria-hidden="true">#</a>Reading the name: what 35B-A3B means</h2>
+<ul>
+<li><strong>35B</strong> is the total parameter count of the main network. It decides <strong>how much memory you need</strong> to hold the model.</li>
+<li><strong>A3B</strong> (Active 3B) is the number of parameters actually used for <strong>each token</strong>. It decides <strong>how much compute and how many bytes each token costs</strong>.</li>
+</ul>
+<p>For a dense model the two are equal: a 27B model uses all 27B parameters for every token. For Qwen4-35B-A3B they differ by more than 10×. Every speed difference comes from this.</p>
+<p>A note on the numbers: the model card says &quot;35B with 3B activated, plus 20B n-gram embedding and 2B MTP&quot;, so the files hold about 57B parameters. The Hugging Face blog, written with the Qwen team, estimates about 3.8B active per token. This post uses &quot;about 3–4B active&quot;.</p>
+<h2 id="how-a-dense-model-works"><a class="anchor" href="#how-a-dense-model-works" aria-hidden="true">#</a>How a dense model works</h2>
+<p>A dense model is one worker who does every job: each token passes through every layer and is multiplied by the full weight matrix at each one.</p>
+<p>During generation (decode), each step produces one token, so the GPU is limited not by compute but by <strong>how fast it can read the weights from memory</strong>. A rough but useful estimate:</p>
+<blockquote>
+<p>Generation speed (tokens/s, one request) ≈ memory bandwidth ÷ bytes of weights read per token.</p>
+</blockquote>
+<p>A 27B dense model at 4-bit is about 15GB of weights, and each token reads nearly all of it. On a card with about 1TB/s of bandwidth, the theoretical ceiling is around 60 tokens/s, and real numbers are lower. The only ways to go faster are a card with more bandwidth, or a smaller (usually worse) model.</p>
+<h2 id="four-things-qwen4-35b-a3b-does-differently"><a class="anchor" href="#four-things-qwen4-35b-a3b-does-differently" aria-hidden="true">#</a>Four things Qwen4-35B-A3B does differently</h2>
+<h3 id="1-mixture-of-experts-each-token-calls-only-a-few-experts"><a class="anchor" href="#1-mixture-of-experts-each-token-calls-only-a-few-experts" aria-hidden="true">#</a>1. Mixture of Experts: each token calls only a few experts</h3>
+<p>Each feed-forward layer has <strong>256</strong> small experts. A router picks <strong>8</strong> for each token, plus <strong>1 shared expert</strong> every token goes through. The rest, nearly 97% of that layer&#39;s experts, sit in memory unread.</p>
+<p>Back to the formula: bytes read per token now correspond to about 3–4B parameters, not 35B. At 4-bit that is around 2GB instead of the dense 27B&#39;s 15GB. That is why one community benchmark on an H200 measured about <strong>354 tokens/s</strong> for Qwen4-35B-A3B versus about <strong>50 tokens/s</strong> for the dense Qwen3.8-27B (a single source, so treat it as indicative).</p>
+<p>The price: <strong>memory must still hold all 35B</strong>, because the next token may call different experts. MoE saves bandwidth and compute, not capacity.</p>
+<h3 id="2-hybrid-attention-most-layers-have-no-kv-cache-that-grows-with-length"><a class="anchor" href="#2-hybrid-attention-most-layers-have-no-kv-cache-that-grows-with-length" aria-hidden="true">#</a>2. Hybrid attention: most layers have no KV cache that grows with length</h3>
+<p>Classic dense models use full attention in every layer. Each new token looks back at every earlier token, and the KV cache grows linearly with context. At long context, the KV cache can outgrow the weights.</p>
+<p>Qwen4-35B-A3B has 40 layers in the pattern <strong>3 Gated DeltaNet layers, then 1 Qwen Sparse Attention layer</strong>, repeated 10 times:</p>
+<ul>
+<li><strong>Gated DeltaNet</strong> (30 layers) is a kind of linear attention. Instead of storing every token, it compresses history into a <strong>fixed-size state</strong>. At 1 thousand or 1 million tokens, the state is the same size.</li>
+<li><strong>Qwen Sparse Attention</strong> (10 layers) still keeps a KV cache, but each query reads only about 2,048 of the most relevant tokens (512 blocks) instead of all of them.</li>
+</ul>
+<p>That makes the native <strong>1,048,576-token</strong> context practical on normal hardware. One test on an M1 Ultra Mac measured about 100 tokens/s at 1K context and still about 37 tokens/s near 1 million tokens deep (single source).</p>
+<h3 id="3-a-20b-n-gram-table-that-can-live-outside-the-gpu"><a class="anchor" href="#3-a-20b-n-gram-table-that-can-live-outside-the-gpu" aria-hidden="true">#</a>3. A 20B n-gram table that can live outside the GPU</h3>
+<p>In layer 2, the model looks up an n-gram (bigram, trigram) embedding table of about 20B parameters. Each token reads only a few rows, so the table doesn&#39;t need to be in VRAM. According to the run guides, vLLM keeps it in host RAM, and local builds can keep it on SSD through mmap. That is how a 3-bit build runs in about 18GB of RAM+VRAM plus about 20GB of free SSD.</p>
+<h3 id="4-mtp-guess-a-few-tokens-check-them-in-one-pass"><a class="anchor" href="#4-mtp-guess-a-few-tokens-check-them-in-one-pass" aria-hidden="true">#</a>4. MTP: guess a few tokens, check them in one pass</h3>
+<p>The model ships with a small <strong>Multi-Token Prediction</strong> layer used as the draft for speculative decoding: the small layer guesses 2–3 tokens ahead, the main model checks the whole group in one pass and keeps the ones that were right. The Hugging Face blog reports that MTP speeds up llama.cpp generation on Apple M5 by about 22%. The model card also notes the MTP layer was replaced on 7 December, so numbers from before that date may be stale.</p>
+<h2 id="side-by-side"><a class="anchor" href="#side-by-side" aria-hidden="true">#</a>Side by side</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Dense ~27B</th>
+<th>Qwen4-35B-A3B</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Parameters used per token</td>
+<td>~27B (all)</td>
+<td>~3–4B</td>
+<td>Far fewer bytes to read, so far faster decode</td>
+</tr>
+<tr>
+<td>Parameters held in memory</td>
+<td>~27B</td>
+<td>35B + 20B n-gram table (can sit off-GPU) + 2B MTP</td>
+<td>Still needs lots of RAM/VRAM, but split across GPU / RAM / SSD</td>
+</tr>
+<tr>
+<td>Attention</td>
+<td>Full attention in every layer</td>
+<td>30 linear + 10 sparse layers</td>
+<td>Small KV cache, 1M-token context is practical</td>
+</tr>
+<tr>
+<td>Decode speed-up</td>
+<td>Needs a separate draft model</td>
+<td>Built-in MTP</td>
+<td>Speculative decoding &quot;for free&quot;</td>
+</tr>
+<tr>
+<td>H200, one request</td>
+<td>~50 tokens/s (Qwen3.8-27B)</td>
+<td>~330–354 tokens/s</td>
+<td>From the HF blog and one community benchmark</td>
+</tr>
+<tr>
+<td>Common 24GB card</td>
+<td>Fits at 4-bit, slow</td>
+<td>Fits at 3-bit, part offloaded to RAM</td>
+<td>RTX 3090 + DDR4 reached about 110 tokens/s when tuned (single source)</td>
+</tr>
+</tbody></table>
+<h2 id="why-it-set-off-the-local-ai-crowd"><a class="anchor" href="#why-it-set-off-the-local-ai-crowd" aria-hidden="true">#</a>Why it set off the local AI crowd</h2>
+<ol>
+<li><strong>Ordinary hardware is enough.</strong> Quality close to a 27B model used to mean a few dozen tokens/s on a high-end card. Now a 12GB RTX 3060 with regular RAM reaches 30–40 tokens/s (single source), and Macs with large unified memory are a great fit.</li>
+<li><strong>Day-one support.</strong> vLLM, SGLang, llama.cpp, MLX, Ollama and Transformers could run it at release, with official GGUF, MLX and FP8 builds. Nobody had to wait weeks, as with past new architectures.</li>
+<li><strong>Apache 2.0.</strong> Companies can use, fine-tune and self-host it commercially without custom terms.</li>
+<li><strong>Good enough for real work.</strong> Text, image and video input, thinking mode with several levels, tool calling, and a 1M-token context. The HF blog calls it comparable to Qwen3.8-Flash-Next, and Artificial Analysis ranks it first among open-weight models of its size (as reported by a news outlet).</li>
+<li><strong>Inference cost for agents.</strong> Agents call the model dozens of times per task. Fast decode on cheap hardware changes the cost math.</li>
+</ol>
+<h2 id="what-to-watch-out-for"><a class="anchor" href="#what-to-watch-out-for" aria-hidden="true">#</a>What to watch out for</h2>
+<ul>
+<li><strong>Memory is still the limit.</strong> &quot;3B active&quot; doesn&#39;t mean it runs on an 8GB machine. A 4-bit build needs about 30–35GB in total.</li>
+<li><strong>The advantage shrinks under load.</strong> With one request, each token touches a few experts. Batch dozens of requests and different tokens call different experts, so the GPU ends up reading most of the weights. The bandwidth edge narrows, and how experts are spread across GPUs (expert parallelism) starts to matter.</li>
+<li><strong>It talks a lot.</strong> One evaluation found answers about 82% longer than the median of its class. More tokens means slower and costlier answers, even if each token is cheap.</li>
+<li><strong>Quality isn&#39;t proven yet.</strong> One community evaluation saw language mixing, invented legal citations and tool-call failures at high thinking levels. Run evals on your own tasks before switching.</li>
+<li><strong>The software is young.</strong> Several engines only support it on unreleased main branches, flags are changing, and sources disagree on the value that turns thinking off (<code>off</code> or <code>none</code>).</li>
+</ul>
+<h2 id="wrapping-up"><a class="anchor" href="#wrapping-up" aria-hidden="true">#</a>Wrapping up</h2>
+<p>A dense model bets on &quot;every parameter for every token&quot;. Qwen4-35B-A3B separates two questions that used to be one: <strong>how much the model knows</strong> (total parameters, held in memory) and <strong>how much each token costs</strong> (active parameters, which set the speed). Add hybrid attention so long context doesn&#39;t blow up memory, an n-gram table that can move off the GPU, and MTP to guess tokens ahead, and you get quality close to a large model at speeds close to a small one.</p>
+<p>For infrastructure people, the lesson reaches beyond this model: when planning hardware, size <strong>capacity by total parameters</strong> and <strong>speed by active parameters</strong>, then measure again on your own workload.</p>
+<p><em>Numbers come from the Qwen4-35B-A3B model card and the &quot;Welcome Qwen 4&quot; post on the Hugging Face blog, plus community benchmarks (Thomas Wilde Tech, Yotta Labs, Contabo, Notebookcheck). Numbers with only one source are marked as such.</em></p>
+</div>
+<nav class="post-pager"><span></span><a class="older" href="../ai-tim-lo-hong-bao-mat-mcp-gcp/"><span>Older →</span>Using AI to find a security hole in MCP tools on GCP: humans ask the right question, AI does the rest</a></nav></article>
+</main>
+<footer class="site-footer-wrap" id="contact"><section class="lead-cta" aria-labelledby="lead-title"><div class="container lead-inner"><div class="lead-main"><div class="lead-copy"><h2 id="lead-title">Want to talk?</h2><p>Leave your name and email, and I’ll get back to you.</p></div><form class="lead-form" novalidate><div class="lead-fields"><label class="lead-field lead-name"><span class="sr-only">Your name</span><input name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Your name *"></label><label class="lead-field"><span class="sr-only">Email</span><input name="email" type="email" autocomplete="email" maxlength="200" required placeholder="Email *"></label></div><input class="lead-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Send</button><p class="lead-status" role="status" aria-live="polite"></p></form></div><div class="lead-art" aria-hidden="true"><svg viewBox="0 0 300 190" fill="none"><path d="M18 150 C 70 150, 80 92, 135 96 S 205 140, 236 70" stroke="#9db1ec" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round"/><g class="lead-plane"><path d="M222 66 L282 34 L262 92 L246 76 Z" fill="#2851c8"/><path d="M222 66 L282 34 L246 76 Z" fill="#4a6fe0"/><path d="M246 76 L252 96 L262 92 Z" fill="#1d3c9a"/></g><g transform="translate(26 92) rotate(-8)"><rect width="78" height="54" rx="8" fill="#fff" stroke="#c8d4f5" stroke-width="1.5"/><path d="M4 6 L39 31 L74 6" stroke="#2851c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(150 20)"><rect width="74" height="40" rx="12" fill="#fff" stroke="#c8d4f5" stroke-width="1.5"/><path d="M18 40 L14 52 L28 40" fill="#fff" stroke="#c8d4f5" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 40 h16" stroke="#fff" stroke-width="3"/><circle cx="23" cy="20" r="4" fill="#2851c8"/><circle cx="37" cy="20" r="4" fill="#6f8ee8"/><circle cx="51" cy="20" r="4" fill="#a9bbef"/></g><g transform="translate(170 128)"><circle cx="22" cy="22" r="22" fill="#fff" stroke="#c8d4f5" stroke-width="1.5"/><path d="M31 27.6v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6 2 2 0 0 1 2-2.2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L17 18.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z" stroke="#2851c8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M120 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#f2b84b"/><path d="M276 132 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#cc3d66"/><circle cx="64" cy="40" r="4" fill="#c8d4f5"/><circle cx="250" cy="170" r="3" fill="#c8d4f5"/></svg></div></div></section><script>(function(){var f=document.querySelector('.lead-form');if(!f)return;var b=f.querySelector('button'),st=f.querySelector('.lead-status'),T={"sending":"Sending…","send":"Send","ok":"Thanks! I’ll get back to you soon.","err":"Couldn’t send it. Please try again in a moment.","needName":"Please enter your name.","need":"Please enter your email.","badEmail":"That email doesn’t look right.","badPhone":"That phone number doesn’t look right."};function fail(m,el){st.textContent=m;st.className='lead-status bad';el.setAttribute('aria-invalid','true');el.focus()}f.addEventListener('input',function(e){e.target.removeAttribute('aria-invalid')});f.addEventListener('submit',function(e){e.preventDefault();var n=f.elements.name.value.trim(),em=f.elements.email.value.trim();if(!n)return fail(T.needName,f.elements.name);if(!em)return fail(T.need,f.elements.email);if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return fail(T.badEmail,f.elements.email);b.disabled=true;b.textContent=T.sending;st.textContent='';fetch('https://kai.phantronghau.com/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:n,email:em||undefined,page:location.pathname,website:f.elements.website.value})}).then(function(r){if(!r.ok)throw r;st.textContent=T.ok;st.className='lead-status good';f.reset()}).catch(function(){st.textContent=T.err;st.className='lead-status bad'}).then(function(){b.disabled=false;b.textContent=T.send})})})()</script><div class="container site-footer"><a class="footer-name" href="../../">Phan Trong Hau</a><nav class="footer-social" aria-label="Contact"><a href="mailto:phantronghau.dev@gmail.com" aria-label="Email: phantronghau.dev@gmail.com" title="Email: phantronghau.dev@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a><a href="tel:+84392334214" aria-label="Call +84 392 334 214" title="Call +84 392 334 214"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a href="https://zalo.me/0392334214" aria-label="Zalo: 0392 334 214" title="Zalo: 0392 334 214" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.6" font-weight="700" fill="#fff">Zalo</text></svg></a><a href="https://www.linkedin.com/in/phan-trong-hau/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://github.com/Phan-Trong-Hau" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a><a href="https://www.facebook.com/phantronghauJs" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a></nav><button type="button" class="to-top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script>(()=>{const b=document.querySelector('.to-top');if(!b)return;const chat=()=>document.querySelector('body>button[aria-expanded][aria-label]');const up=()=>{b.classList.toggle('show',scrollY>600);b.classList.toggle('above-chat',!!chat())};addEventListener('scroll',up,{passive:true});up();b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))})()</script><script>(function client() {
+  const IMG = /\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i;
+  const SKIP = '.project-card,.post-card,.hl-main,.hl-side,.lead-cta,.topnav,.no-zoom,[data-no-zoom]';
+
+  const largest = (img) => {
+    const a = img.closest('a[href]');
+    if (a && IMG.test(a.getAttribute('href'))) return a.href;
+    const candidates = (img.getAttribute('srcset') || '')
+      .split(',')
+      .map((c) => c.trim().split(/\s+/))
+      .filter((c) => c[0])
+      .sort((x, y) => (parseFloat(y[1]) || 0) - (parseFloat(x[1]) || 0));
+    return candidates.length ? new URL(candidates[0][0], location.href).href : img.currentSrc || img.src;
+  };
+
+  const zoomable = (img) => {
+    if (img.hasAttribute('data-zoom')) return true;
+    if (!img.closest('main,.article-body') || img.closest(SKIP)) return false;
+    const a = img.closest('a[href]');
+    return !a || IMG.test(a.getAttribute('href'));
+  };
+
+  document.querySelectorAll('img').forEach((img) => {
+    if (zoomable(img)) {
+      img.classList.add('lb-zoom');
+      if (!img.closest('a,button')) img.tabIndex = 0;
+    }
+  });
+
+  let box = null;
+  let opener = null;
+
+  const close = () => {
+    if (!box) return;
+    box.remove();
+    box = null;
+    document.documentElement.classList.remove('lb-open');
+    if (opener && opener.focus) opener.focus();
+  };
+
+  const open = (img) => {
+    opener = document.activeElement;
+    box = document.createElement('div');
+    box.className = 'lb';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', img.alt || 'Image');
+    const big = new Image();
+    big.src = largest(img);
+    big.alt = img.alt || '';
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'lb-x';
+    x.setAttribute('aria-label', document.documentElement.lang === 'vi' ? 'Đóng' : 'Close');
+    x.textContent = '×';
+    box.append(big, x);
+    box.addEventListener('click', (e) => { if (e.target !== big) close(); });
+    document.body.append(box);
+    document.documentElement.classList.add('lb-open');
+    x.focus();
+  };
+
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest && e.target.closest('img.lb-zoom');
+    if (!img) return;
+    e.preventDefault();
+    open(img);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (box && e.key === 'Escape') return close();
+    const img = e.target.closest && e.target.closest('img.lb-zoom');
+    if (!box && img && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      open(img);
+    }
+  });
+})()</script></div></footer>
+<!-- Chat widget, loaded after the page: a slow or offline chatbot server must not hold the page's load (tab spinner). -->
+<script>addEventListener('load',function(){var s=document.createElement('script');s.src='https://kai.phantronghau.com/widget.js';s.async=true;document.body.appendChild(s)})</script>
+</body></html>

@@ -40,4 +40,5 @@
 
 - [Using AI to find a security hole in MCP tools on GCP: humans ask the right question, AI does the rest](https://www.phantronghau.com/blog/ai-tim-lo-hong-bao-mat-mcp-gcp/): A vulnerability that leaked GCP access tokens sat in plain sight. Why nobody saw it, and how I worked with AI to find it.
 - [Working with AI in 2026: what I've learned](https://www.phantronghau.com/blog/kinh-nghiem-dung-ai-2026/): Running several AI sessions at once, vibe coding a game, measuring a chatbot with evals instead of gut feeling, and what I still don't hand over to AI.
+- [Qwen4-35B-A3B: why a 35B model runs as fast as a 3B one](https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/): A side-by-side look at a regular dense model and Qwen4-35B-A3B (MoE, hybrid attention, n-gram table, MTP), why it runs on personal machines, and what that changes for people who run AI infrastructure.
 - [Learning by questioning: an MVP picture and lessons that are only true within a scope](https://www.phantronghau.com/blog/tu-hoi-de-tu-hoc/): I have a lot of questions about the world. This is how I turn them into lessons, through a very familiar example from product thinking.

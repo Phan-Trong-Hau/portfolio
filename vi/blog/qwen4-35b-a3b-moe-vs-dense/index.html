@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="4zWluxktiTapGxPk52J-zz-eBmtZgL09MhFLPgTqvlY">
+<meta name="description" content="So sánh model dense thông thường với Qwen4-35B-A3B (MoE, attention lai, n-gram table, MTP) để hiểu vì sao nó chạy được trên máy cá nhân và điều đó đổi gì cho người làm hạ tầng AI.">
+<meta name="theme-color" content="#fafafa"><title>Qwen4-35B-A3B: vì sao một model 35B lại chạy nhanh như model 3B — Phan Trọng Hậu</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../styles.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/">
+<link rel="alternate" hreflang="en" href="https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/"><link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/"><link rel="alternate" hreflang="x-default" href="https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Phan Trọng Hậu">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Phan Trọng Hậu">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Qwen4-35B-A3B: vì sao một model 35B lại chạy nhanh như model 3B — Phan Trọng Hậu">
+<meta property="og:description" content="So sánh model dense thông thường với Qwen4-35B-A3B (MoE, attention lai, n-gram table, MTP) để hiểu vì sao nó chạy được trên máy cá nhân và điều đó đổi gì cho người làm hạ tầng AI.">
+<meta property="og:url" content="https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/">
+<meta property="og:image" content="https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/cover-og.jpg"><meta property="og:image:alt" content="Qwen4-35B-A3B: vì sao một model 35B lại chạy nhanh như model 3B — Phan Trọng Hậu">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Qwen4-35B-A3B: vì sao một model 35B lại chạy nhanh như model 3B — Phan Trọng Hậu"><meta name="twitter:description" content="So sánh model dense thông thường với Qwen4-35B-A3B (MoE, attention lai, n-gram table, MTP) để hiểu vì sao nó chạy được trên máy cá nhân và điều đó đổi gì cho người làm hạ tầng AI."><meta name="twitter:image" content="https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/cover-og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Qwen4-35B-A3B: vì sao một model 35B lại chạy nhanh như model 3B","description":"So sánh model dense thông thường với Qwen4-35B-A3B (MoE, attention lai, n-gram table, MTP) để hiểu vì sao nó chạy được trên máy cá nhân và điều đó đổi gì cho người làm hạ tầng AI.","image":"https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/cover-og.jpg","url":"https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/","mainEntityOfPage":"https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/","inLanguage":"vi","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@id":"https://www.phantronghau.com/#person"},"publisher":{"@id":"https://www.phantronghau.com/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://www.phantronghau.com/vi/"},{"@type":"ListItem","position":2,"name":"Bài viết","item":"https://www.phantronghau.com/vi/blog/"},{"@type":"ListItem","position":3,"name":"Qwen4-35B-A3B: vì sao một model 35B lại chạy nhanh như model 3B","item":"https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/"}]},{"@type":"Person","name":"Phan Trọng Hậu","alternateName":"Phan Trong Hau","url":"https://www.phantronghau.com/","image":"https://www.phantronghau.com/assets/hau-960.jpg","jobTitle":"Software Engineer","email":"mailto:phantronghau.dev@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"sameAs":["https://www.linkedin.com/in/phan-trong-hau/","https://github.com/Phan-Trong-Hau","https://www.facebook.com/phantronghauJs"],"@id":"https://www.phantronghau.com/#person","givenName":"Hậu","familyName":"Phan","description":"Software Engineer in Ho Chi Minh City, Vietnam: full-stack development, system integrations and cloud (GCP, Vercel), now focusing on AI platform engineering. Formerly at Filum AI and Mysheo.","nationality":{"@type":"Country","name":"Vietnam"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Industrial University of Ho Chi Minh City"},{"@type":"CollegeOrUniversity","name":"VinUniversity"}],"hasOccupation":{"@type":"Occupation","name":"Software Engineer","occupationLocation":{"@type":"City","name":"Ho Chi Minh City"}},"knowsAbout":["Software Engineering","Full-stack development","Next.js","Node.js","Python","Google Cloud Platform","System integrations","AI agents","RAG","AI infrastructure","AI platform"]}]}</script>
+<script>(function langMemory() {
+  try {
+    const cur = document.documentElement.lang === 'vi' ? 'vi' : 'en';
+    // Opens the saved language's version of this page; false when there is nothing to do.
+    const follow = () => {
+      let want = null;
+      try { want = localStorage.getItem('lang'); } catch {}
+      if (!want || want === cur) return false;
+      const alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+      if (!alt) return false;
+      location.replace(new URL(alt.href).pathname + location.search + location.hash);
+      return true;
+    };
+    if (follow()) return;
+    // Back/forward can show this page from the browser's cache without running scripts again:
+    // check again whenever it is shown, in case the language was switched on another page.
+    addEventListener('pageshow', (e) => { if (e.persisted) follow(); });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('.lang a[lang], a[data-lang]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      try { localStorage.setItem('lang', a.getAttribute('lang') || a.getAttribute('data-lang')); } catch {}
+      // Switching language replaces this page in the history instead of adding one, so Back leaves
+      // the site rather than returning to the other language.
+      e.preventDefault();
+      location.replace(a.href + location.hash);
+    });
+  } catch {}
+})()</script>
+<!-- seo:end -->
+</head>
+<body>
+<!-- topnav:start --><header class="topnav"><div class="container topnav-inner"><a class="brand" href="../../../vi/" aria-label="Hậu">Hậu<span>.</span></a><nav class="nav-links" aria-label="Điều hướng"><a href="../../../vi/#work">Kinh nghiệm</a><a href="../../../vi/projects/">Dự án</a><a href="../../../vi/blog/" aria-current="page">Bài viết</a><a href="#contact">Liên hệ</a><span class="nav-ind" aria-hidden="true"></span></nav><nav class="lang lang-top" aria-label="Ngôn ngữ"><a href="../../../blog/qwen4-35b-a3b-moe-vs-dense/" lang="en">EN</a><a href="./" lang="vi" aria-current="page">VI</a></nav></div><div class="nav-progress" aria-hidden="true"><span></span></div></header><script>(function(){var h=document.querySelector('.topnav');if(!h)return;var ind=h.querySelector('.nav-ind'),a=h.querySelector('.nav-links [aria-current]'),bar=h.querySelector('.nav-progress span');function place(){if(!a||!ind)return;ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+a.offsetLeft+'px)';ind.style.opacity=1}function scroll(){h.classList.toggle('scrolled',scrollY>4);var d=document.documentElement,m=d.scrollHeight-innerHeight;if(bar)bar.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'}place();scroll();addEventListener('resize',place);addEventListener('scroll',scroll,{passive:true})})()</script><!-- topnav:end -->
+<main class="container" id="home">
+<div class="topbar"><a class="back" href="../">← Tất cả bài viết</a></div>
+<article class="article" aria-labelledby="post-title"><header class="article-head"><p class="post-meta"><time datetime="2026-12-15">15 tháng 12, 2026</time> · 8 phút đọc</p><h1 id="post-title">Qwen4-35B-A3B: vì sao một model 35B lại chạy nhanh như model 3B</h1><p class="intro-text">So sánh model dense thông thường với Qwen4-35B-A3B (MoE, attention lai, n-gram table, MTP) để hiểu vì sao nó chạy được trên máy cá nhân và điều đó đổi gì cho người làm hạ tầng AI.</p><ul class="chips"><li>#ai</li><li>#llm</li><li>#infra</li><li>#moe</li></ul></header>
+<div class="article-body"><p>Đầu tháng 12/2026, Qwen phát hành Qwen4-35B-A3B với giấy phép Apache 2.0. Chỉ sau vài ngày, cộng đồng chạy local đã đăng số đo trên đủ loại máy, từ RTX 3060 12GB đến Mac M5 Max. Điều khiến mọi người chú ý là một model có chất lượng cạnh tranh với model dense cỡ 27B lại sinh chữ nhanh gần bằng một model 3B. Bài này giải thích vì sao có thể như vậy, bằng cách đặt nó cạnh một model dense thông thường, và mình rút ra những điều người làm hạ tầng AI cần nắm.</p>
+<h2 id="doc-ten-model-35b-a3b-nghia-la-gi"><a class="anchor" href="#doc-ten-model-35b-a3b-nghia-la-gi" aria-hidden="true">#</a>Đọc tên model: 35B-A3B nghĩa là gì</h2>
+<ul>
+<li><strong>35B</strong> là tổng số tham số của phần &quot;não&quot; chính. Đây là con số quyết định <strong>cần bao nhiêu bộ nhớ</strong> để chứa model.</li>
+<li><strong>A3B</strong> (Active 3B) là số tham số thực sự được dùng để tính <strong>mỗi token</strong>. Đây là con số quyết định <strong>mỗi token tốn bao nhiêu phép tính và bao nhiêu byte phải đọc</strong>.</li>
+</ul>
+<p>Với model dense, hai con số này bằng nhau: model 27B dùng đủ 27B tham số cho mọi token. Với Qwen4-35B-A3B, chúng cách nhau hơn 10 lần. Mọi khác biệt về tốc độ đều bắt nguồn từ đây.</p>
+<p>Lưu ý nhỏ về số liệu: model card ghi &quot;35B, 3B activated, cộng thêm 20B n-gram embedding và 2B cho MTP&quot;, tức file thực tế khoảng 57B tham số. Blog của Hugging Face viết cùng nhóm Qwen thì ước tính khoảng 3,8B tham số active mỗi token. Trong bài mình dùng &quot;khoảng 3–4B active&quot;.</p>
+<h2 id="model-dense-hoat-dong-the-nao"><a class="anchor" href="#model-dense-hoat-dong-the-nao" aria-hidden="true">#</a>Model dense hoạt động thế nào</h2>
+<p>Một model dense giống một nhân viên làm mọi việc: mỗi token đi qua tất cả các lớp, và ở mỗi lớp nhân với toàn bộ ma trận trọng số.</p>
+<p>Khi sinh chữ (decode), mỗi bước chỉ tạo ra một token, nên GPU không bị giới hạn bởi sức tính mà bởi <strong>tốc độ đọc trọng số từ bộ nhớ</strong>. Một cách ước lượng thô nhưng rất hữu ích:</p>
+<blockquote>
+<p>Tốc độ sinh chữ (token/giây, một request) ≈ băng thông bộ nhớ ÷ số byte trọng số phải đọc cho mỗi token.</p>
+</blockquote>
+<p>Model dense 27B lượng tử hoá 4-bit có khoảng 15GB trọng số. Mỗi token phải đọc gần hết 15GB đó. Trên một card có băng thông khoảng 1TB/s, trần lý thuyết chỉ khoảng 60 token/giây, thực tế thấp hơn. Muốn nhanh hơn chỉ có hai cách: card có băng thông cao hơn, hoặc model nhỏ hơn (và thường kém hơn).</p>
+<h2 id="qwen4-35b-a3b-khac-o-bon-diem"><a class="anchor" href="#qwen4-35b-a3b-khac-o-bon-diem" aria-hidden="true">#</a>Qwen4-35B-A3B khác ở bốn điểm</h2>
+<h3 id="1-mixture-of-experts-moi-token-chi-goi-vai-chuyen-gia"><a class="anchor" href="#1-mixture-of-experts-moi-token-chi-goi-vai-chuyen-gia" aria-hidden="true">#</a>1. Mixture of Experts: mỗi token chỉ gọi vài chuyên gia</h3>
+<p>Mỗi lớp feed-forward của Qwen4-35B-A3B có <strong>256 expert</strong> nhỏ. Một bộ định tuyến (router) chọn <strong>8 expert</strong> cho từng token, cộng thêm <strong>1 expert dùng chung</strong> mà token nào cũng qua. Phần còn lại, gần 97% số expert của lớp đó, nằm yên trong bộ nhớ và không được đọc.</p>
+<p>Quay lại công thức ở trên: số byte phải đọc mỗi token giờ chỉ tương ứng khoảng 3–4B tham số, không phải 35B. Ở 4-bit, đó là khoảng 2GB thay vì 15GB của model dense 27B. Đó là lý do một bài đo cộng đồng trên H200 ghi nhận khoảng <strong>354 token/giây</strong> cho Qwen4-35B-A3B so với khoảng <strong>50 token/giây</strong> cho Qwen3.8-27B dense (số đo từ một nguồn duy nhất, nên xem như tham khảo).</p>
+<p>Cái giá phải trả: <strong>bộ nhớ vẫn phải chứa đủ 35B</strong>, vì token tiếp theo có thể gọi expert khác. MoE tiết kiệm băng thông và phép tính, không tiết kiệm dung lượng.</p>
+<h3 id="2-attention-lai-phan-lon-cac-lop-khong-co-kv-cache-phinh-theo-do-dai"><a class="anchor" href="#2-attention-lai-phan-lon-cac-lop-khong-co-kv-cache-phinh-theo-do-dai" aria-hidden="true">#</a>2. Attention lai: phần lớn các lớp không có KV cache phình theo độ dài</h3>
+<p>Model dense truyền thống dùng full attention ở mọi lớp. Mỗi token mới phải nhìn lại toàn bộ token trước đó, và KV cache tăng tuyến tính theo độ dài ngữ cảnh. Với ngữ cảnh dài, KV cache có thể lớn hơn cả trọng số.</p>
+<p>Qwen4-35B-A3B có 40 lớp, xếp theo mẫu <strong>3 lớp Gated DeltaNet rồi 1 lớp Qwen Sparse Attention</strong>, lặp 10 lần:</p>
+<ul>
+<li><strong>Gated DeltaNet</strong> (30 lớp) là một dạng linear attention. Thay vì lưu lại mọi token, nó nén lịch sử vào một trạng thái có <strong>kích thước cố định</strong>. Ngữ cảnh 1 nghìn hay 1 triệu token thì trạng thái vẫn bằng nhau.</li>
+<li><strong>Qwen Sparse Attention</strong> (10 lớp) vẫn có KV cache, nhưng mỗi truy vấn chỉ chọn đọc khoảng 2.048 token liên quan nhất (512 khối) thay vì toàn bộ.</li>
+</ul>
+<p>Kết quả là ngữ cảnh gốc <strong>1.048.576 token</strong> trở nên khả thi trên phần cứng bình thường. Một bài đo trên Mac M1 Ultra ghi nhận khoảng 100 token/giây ở ngữ cảnh 1K và vẫn còn khoảng 37 token/giây ở độ sâu gần 1 triệu token (một nguồn).</p>
+<h3 id="3-bang-n-gram-20b-co-the-nam-ngoai-gpu"><a class="anchor" href="#3-bang-n-gram-20b-co-the-nam-ngoai-gpu" aria-hidden="true">#</a>3. Bảng n-gram 20B có thể nằm ngoài GPU</h3>
+<p>Ở lớp thứ 2, model tra một bảng embedding n-gram (bigram, trigram) khoảng 20B tham số. Mỗi token chỉ đọc vài hàng của bảng này, nên nó không cần nằm trong VRAM. Theo các hướng dẫn chạy, vLLM để bảng này ở RAM của máy chủ, còn bản chạy local có thể để trên SSD và đọc qua mmap. Nhờ vậy, bản 3-bit chạy được với khoảng 18GB RAM+VRAM cộng khoảng 20GB SSD trống.</p>
+<h3 id="4-mtp-doan-truoc-vai-token-roi-kiem-tra-mot-luot"><a class="anchor" href="#4-mtp-doan-truoc-vai-token-roi-kiem-tra-mot-luot" aria-hidden="true">#</a>4. MTP: đoán trước vài token rồi kiểm tra một lượt</h3>
+<p>Model có thêm một lớp <strong>Multi-Token Prediction</strong> nhỏ, dùng làm bản nháp cho speculative decoding: lớp nhỏ đoán trước 2–3 token, model chính kiểm tra cả cụm trong một lượt và giữ những token đoán đúng. Blog Hugging Face ghi nhận MTP giúp tốc độ sinh chữ của llama.cpp trên Apple M5 tăng khoảng 22%. Model card cũng ghi lớp MTP được thay bản mới ngày 7/12, nên số đo trước ngày đó có thể đã cũ.</p>
+<h2 id="dat-canh-nhau"><a class="anchor" href="#dat-canh-nhau" aria-hidden="true">#</a>Đặt cạnh nhau</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Model dense ~27B</th>
+<th>Qwen4-35B-A3B</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tham số dùng cho mỗi token</td>
+<td>~27B (toàn bộ)</td>
+<td>~3–4B</td>
+<td>Ít byte phải đọc hơn nhiều, nên decode nhanh hơn nhiều</td>
+</tr>
+<tr>
+<td>Tham số phải chứa trong bộ nhớ</td>
+<td>~27B</td>
+<td>35B + bảng n-gram 20B (có thể để ngoài GPU) + MTP 2B</td>
+<td>Vẫn cần nhiều RAM/VRAM, nhưng chia được tầng GPU / RAM / SSD</td>
+</tr>
+<tr>
+<td>Attention</td>
+<td>Full attention mọi lớp</td>
+<td>30 lớp linear + 10 lớp sparse</td>
+<td>KV cache nhỏ, ngữ cảnh 1M token khả thi</td>
+</tr>
+<tr>
+<td>Tăng tốc decode</td>
+<td>Cần model nháp riêng</td>
+<td>MTP tích hợp sẵn</td>
+<td>Speculative decoding &quot;miễn phí&quot;</td>
+</tr>
+<tr>
+<td>Đo trên H200, một request</td>
+<td>~50 token/giây (Qwen3.8-27B)</td>
+<td>~330–354 token/giây</td>
+<td>Số từ blog HF và một bài đo cộng đồng</td>
+</tr>
+<tr>
+<td>Card 24GB phổ thông</td>
+<td>Vừa ở 4-bit, chậm</td>
+<td>Vừa ở 3-bit, đẩy một phần ra RAM</td>
+<td>RTX 3090 + RAM DDR4 đạt khoảng 110 token/giây khi tinh chỉnh (một nguồn)</td>
+</tr>
+</tbody></table>
+<h2 id="vi-sao-no-lam-cong-dong-chay-local-bung-no"><a class="anchor" href="#vi-sao-no-lam-cong-dong-chay-local-bung-no" aria-hidden="true">#</a>Vì sao nó làm cộng đồng chạy local bùng nổ</h2>
+<ol>
+<li><strong>Phần cứng phổ thông là đủ.</strong> Trước đây, muốn chất lượng ngang model 27B thì phải chấp nhận vài chục token/giây trên card cao cấp. Giờ một RTX 3060 12GB kèm RAM thường cũng đạt 30–40 token/giây (một nguồn), và Mac có bộ nhớ hợp nhất lớn thì rất hợp.</li>
+<li><strong>Hỗ trợ từ ngày đầu.</strong> vLLM, SGLang, llama.cpp, MLX, Ollama và Transformers đều có bản chạy ngay khi phát hành, kèm GGUF, MLX và FP8 chính thức. Người dùng không phải đợi vài tuần như các kiến trúc mới trước đây.</li>
+<li><strong>Apache 2.0.</strong> Doanh nghiệp được dùng thương mại, tinh chỉnh và tự host mà không vướng điều khoản riêng.</li>
+<li><strong>Đủ tốt cho việc thật.</strong> Model nhận text, ảnh, video, có chế độ suy nghĩ với nhiều mức, gọi tool, và có ngữ cảnh 1M token. Theo blog HF, chất lượng tương đương Qwen3.8-Flash-Next. Artificial Analysis xếp nó đứng đầu trong nhóm model open-weight cùng cỡ (theo một bản tin dẫn lại).</li>
+<li><strong>Chi phí suy luận cho agent.</strong> Agent gọi model hàng chục lần cho một tác vụ. Tốc độ decode cao trên phần cứng rẻ làm thay đổi hẳn bài toán chi phí.</li>
+</ol>
+<h2 id="nhung-diem-can-de-chung"><a class="anchor" href="#nhung-diem-can-de-chung" aria-hidden="true">#</a>Những điểm cần dè chừng</h2>
+<ul>
+<li><strong>Bộ nhớ vẫn là giới hạn.</strong> &quot;3B active&quot; không có nghĩa là chạy trên máy 8GB. Bản 4-bit cần khoảng 30–35GB tổng cộng.</li>
+<li><strong>Ưu thế giảm khi tải cao.</strong> Với một request, mỗi token chỉ chạm vài expert. Khi gộp hàng chục request thành một batch, các token khác nhau gọi các expert khác nhau, nên GPU phải đọc gần như toàn bộ trọng số. Lợi thế băng thông thu hẹp lại, và lúc đó cách chia expert lên nhiều GPU (expert parallelism) mới quan trọng.</li>
+<li><strong>Nói nhiều.</strong> Một đánh giá ghi nhận câu trả lời dài hơn khoảng 82% so với trung vị các model cùng nhóm. Nhiều token hơn nghĩa là chậm hơn và tốn hơn, dù mỗi token rẻ.</li>
+<li><strong>Chất lượng chưa được kiểm chứng đủ.</strong> Một bài đánh giá cộng đồng gặp lỗi lẫn ngôn ngữ, bịa trích dẫn pháp lý và gọi tool thất bại ở mức suy nghĩ cao. Hãy chạy eval trên bài toán của bạn trước khi đổi model.</li>
+<li><strong>Phần mềm còn non.</strong> Nhiều engine mới chỉ hỗ trợ ở nhánh chính chưa phát hành, cờ cấu hình thay đổi, và tham số tắt suy nghĩ giữa các nguồn còn ghi khác nhau (<code>off</code> hay <code>none</code>).</li>
+</ul>
+<h2 id="ket-lai"><a class="anchor" href="#ket-lai" aria-hidden="true">#</a>Kết lại</h2>
+<p>Model dense đặt cược vào &quot;mọi tham số cho mọi token&quot;. Qwen4-35B-A3B tách hai câu hỏi vốn dính liền: <strong>model biết bao nhiêu</strong> (tổng tham số, nằm trong bộ nhớ) và <strong>mỗi token tốn bao nhiêu</strong> (tham số active, quyết định tốc độ). Cộng thêm attention lai để ngữ cảnh dài không làm nổ bộ nhớ, bảng n-gram đẩy được ra ngoài GPU, và MTP để đoán trước token, nó cho chất lượng gần model lớn với tốc độ gần model nhỏ.</p>
+<p>Với người làm hạ tầng, bài học không chỉ nằm ở model này: khi lên kế hoạch phần cứng, hãy tính <strong>dung lượng theo tổng tham số</strong> và <strong>tốc độ theo tham số active</strong>, rồi đo lại trên chính khối lượng công việc của mình.</p>
+<p><em>Số liệu lấy từ model card Qwen4-35B-A3B và blog &quot;Welcome Qwen 4&quot; trên Hugging Face, cùng các bài đo cộng đồng (Thomas Wilde Tech, Yotta Labs, Contabo, Notebookcheck). Những con số chỉ có một nguồn đã được ghi chú trong bài.</em></p>
+</div>
+<nav class="post-pager"><span></span><a class="older" href="../ai-tim-lo-hong-bao-mat-mcp-gcp/"><span>Cũ hơn →</span>Dùng AI tìm lỗ hổng bảo mật trong tool MCP trên GCP: con người đặt nghi vấn, AI làm phần còn lại</a></nav></article>
+</main>
+<footer class="site-footer-wrap" id="contact"><section class="lead-cta" aria-labelledby="lead-title"><div class="container lead-inner"><div class="lead-main"><div class="lead-copy"><h2 id="lead-title">Muốn trao đổi thêm?</h2><p>Để lại tên và email, mình sẽ chủ động liên hệ lại với bạn.</p></div><form class="lead-form" novalidate><div class="lead-fields"><label class="lead-field lead-name"><span class="sr-only">Tên của bạn</span><input name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Tên của bạn *"></label><label class="lead-field"><span class="sr-only">Email</span><input name="email" type="email" autocomplete="email" maxlength="200" required placeholder="Email *"></label></div><input class="lead-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Gửi</button><p class="lead-status" role="status" aria-live="polite"></p></form></div><div class="lead-art" aria-hidden="true"><svg viewBox="0 0 300 190" fill="none"><path d="M18 150 C 70 150, 80 92, 135 96 S 205 140, 236 70" stroke="#9db1ec" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round"/><g class="lead-plane"><path d="M222 66 L282 34 L262 92 L246 76 Z" fill="#2851c8"/><path d="M222 66 L282 34 L246 76 Z" fill="#4a6fe0"/><path d="M246 76 L252 96 L262 92 Z" fill="#1d3c9a"/></g><g transform="translate(26 92) rotate(-8)"><rect width="78" height="54" rx="8" fill="#fff" stroke="#c8d4f5" stroke-width="1.5"/><path d="M4 6 L39 31 L74 6" stroke="#2851c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(150 20)"><rect width="74" height="40" rx="12" fill="#fff" stroke="#c8d4f5" stroke-width="1.5"/><path d="M18 40 L14 52 L28 40" fill="#fff" stroke="#c8d4f5" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 40 h16" stroke="#fff" stroke-width="3"/><circle cx="23" cy="20" r="4" fill="#2851c8"/><circle cx="37" cy="20" r="4" fill="#6f8ee8"/><circle cx="51" cy="20" r="4" fill="#a9bbef"/></g><g transform="translate(170 128)"><circle cx="22" cy="22" r="22" fill="#fff" stroke="#c8d4f5" stroke-width="1.5"/><path d="M31 27.6v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6 2 2 0 0 1 2-2.2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L17 18.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z" stroke="#2851c8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M120 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#f2b84b"/><path d="M276 132 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#cc3d66"/><circle cx="64" cy="40" r="4" fill="#c8d4f5"/><circle cx="250" cy="170" r="3" fill="#c8d4f5"/></svg></div></div></section><script>(function(){var f=document.querySelector('.lead-form');if(!f)return;var b=f.querySelector('button'),st=f.querySelector('.lead-status'),T={"sending":"Đang gửi…","send":"Gửi","ok":"Cảm ơn bạn! Mình sẽ liên hệ lại sớm.","err":"Chưa gửi được, bạn thử lại sau chút nhé.","needName":"Bạn nhập tên giúp mình nhé.","need":"Bạn nhập email giúp mình nhé.","badEmail":"Email này có vẻ chưa đúng.","badPhone":"Số điện thoại này có vẻ chưa đúng."};function fail(m,el){st.textContent=m;st.className='lead-status bad';el.setAttribute('aria-invalid','true');el.focus()}f.addEventListener('input',function(e){e.target.removeAttribute('aria-invalid')});f.addEventListener('submit',function(e){e.preventDefault();var n=f.elements.name.value.trim(),em=f.elements.email.value.trim();if(!n)return fail(T.needName,f.elements.name);if(!em)return fail(T.need,f.elements.email);if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return fail(T.badEmail,f.elements.email);b.disabled=true;b.textContent=T.sending;st.textContent='';fetch('https://kai.phantronghau.com/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:n,email:em||undefined,page:location.pathname,website:f.elements.website.value})}).then(function(r){if(!r.ok)throw r;st.textContent=T.ok;st.className='lead-status good';f.reset()}).catch(function(){st.textContent=T.err;st.className='lead-status bad'}).then(function(){b.disabled=false;b.textContent=T.send})})})()</script><div class="container site-footer"><a class="footer-name" href="../../../vi/">Phan Trọng Hậu</a><nav class="footer-social" aria-label="Liên hệ"><a href="mailto:phantronghau.dev@gmail.com" aria-label="Email: phantronghau.dev@gmail.com" title="Email: phantronghau.dev@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a><a href="tel:+84392334214" aria-label="Gọi 0392 334 214" title="Gọi 0392 334 214"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a href="https://zalo.me/0392334214" aria-label="Zalo: 0392 334 214" title="Zalo: 0392 334 214" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.6" font-weight="700" fill="#fff">Zalo</text></svg></a><a href="https://www.linkedin.com/in/phan-trong-hau/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://github.com/Phan-Trong-Hau" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a><a href="https://www.facebook.com/phantronghauJs" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a></nav><button type="button" class="to-top" aria-label="Lên đầu trang" title="Lên đầu trang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script>(()=>{const b=document.querySelector('.to-top');if(!b)return;const chat=()=>document.querySelector('body>button[aria-expanded][aria-label]');const up=()=>{b.classList.toggle('show',scrollY>600);b.classList.toggle('above-chat',!!chat())};addEventListener('scroll',up,{passive:true});up();b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))})()</script><script>(function client() {
+  const IMG = /\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i;
+  const SKIP = '.project-card,.post-card,.hl-main,.hl-side,.lead-cta,.topnav,.no-zoom,[data-no-zoom]';
+
+  const largest = (img) => {
+    const a = img.closest('a[href]');
+    if (a && IMG.test(a.getAttribute('href'))) return a.href;
+    const candidates = (img.getAttribute('srcset') || '')
+      .split(',')
+      .map((c) => c.trim().split(/\s+/))
+      .filter((c) => c[0])
+      .sort((x, y) => (parseFloat(y[1]) || 0) - (parseFloat(x[1]) || 0));
+    return candidates.length ? new URL(candidates[0][0], location.href).href : img.currentSrc || img.src;
+  };
+
+  const zoomable = (img) => {
+    if (img.hasAttribute('data-zoom')) return true;
+    if (!img.closest('main,.article-body') || img.closest(SKIP)) return false;
+    const a = img.closest('a[href]');
+    return !a || IMG.test(a.getAttribute('href'));
+  };
+
+  document.querySelectorAll('img').forEach((img) => {
+    if (zoomable(img)) {
+      img.classList.add('lb-zoom');
+      if (!img.closest('a,button')) img.tabIndex = 0;
+    }
+  });
+
+  let box = null;
+  let opener = null;
+
+  const close = () => {
+    if (!box) return;
+    box.remove();
+    box = null;
+    document.documentElement.classList.remove('lb-open');
+    if (opener && opener.focus) opener.focus();
+  };
+
+  const open = (img) => {
+    opener = document.activeElement;
+    box = document.createElement('div');
+    box.className = 'lb';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', img.alt || 'Image');
+    const big = new Image();
+    big.src = largest(img);
+    big.alt = img.alt || '';
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'lb-x';
+    x.setAttribute('aria-label', document.documentElement.lang === 'vi' ? 'Đóng' : 'Close');
+    x.textContent = '×';
+    box.append(big, x);
+    box.addEventListener('click', (e) => { if (e.target !== big) close(); });
+    document.body.append(box);
+    document.documentElement.classList.add('lb-open');
+    x.focus();
+  };
+
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest && e.target.closest('img.lb-zoom');
+    if (!img) return;
+    e.preventDefault();
+    open(img);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (box && e.key === 'Escape') return close();
+    const img = e.target.closest && e.target.closest('img.lb-zoom');
+    if (!box && img && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      open(img);
+    }
+  });
+})()</script></div></footer>
+<!-- Chat widget, loaded after the page: a slow or offline chatbot server must not hold the page's load (tab spinner). -->
+<script>addEventListener('load',function(){var s=document.createElement('script');s.src='https://kai.phantronghau.com/widget.js';s.async=true;document.body.appendChild(s)})</script>
+</body></html>

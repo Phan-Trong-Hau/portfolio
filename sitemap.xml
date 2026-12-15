@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.phantronghau.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/"/>
   </url>
   <url>
     <loc>https://www.phantronghau.com/blog/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/blog/"/>
   </url>
   <url>
     <loc>https://www.phantronghau.com/blog/ai-tim-lo-hong-bao-mat-mcp-gcp/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/blog/ai-tim-lo-hong-bao-mat-mcp-gcp/"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/blog/ai-tim-lo-hong-bao-mat-mcp-gcp/"/>
   </url>
@@ -23,6 +23,12 @@
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/blog/kinh-nghiem-dung-ai-2026/"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/blog/kinh-nghiem-dung-ai-2026/"/>
+  </url>
+  <url>
+    <loc>https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/"/>
   </url>
   <url>
     <loc>https://www.phantronghau.com/blog/tu-hoi-de-tu-hoc/</loc>
@@ -152,19 +158,19 @@
   </url>
   <url>
     <loc>https://www.phantronghau.com/vi/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/"/>
   </url>
   <url>
     <loc>https://www.phantronghau.com/vi/blog/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/blog/"/>
   </url>
   <url>
     <loc>https://www.phantronghau.com/vi/blog/ai-tim-lo-hong-bao-mat-mcp-gcp/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/blog/ai-tim-lo-hong-bao-mat-mcp-gcp/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/blog/ai-tim-lo-hong-bao-mat-mcp-gcp/"/>
   </url>
@@ -173,6 +179,12 @@
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/blog/kinh-nghiem-dung-ai-2026/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/blog/kinh-nghiem-dung-ai-2026/"/>
+  </url>
+  <url>
+    <loc>https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.phantronghau.com/vi/blog/qwen4-35b-a3b-moe-vs-dense/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.phantronghau.com/blog/qwen4-35b-a3b-moe-vs-dense/"/>
   </url>
   <url>
     <loc>https://www.phantronghau.com/vi/blog/tu-hoi-de-tu-hoc/</loc>
