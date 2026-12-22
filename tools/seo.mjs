@@ -30,7 +30,7 @@ const PERSON = {
   jobTitle: 'Software Engineer',
   email: 'mailto:phantronghau.dev@gmail.com',
   address: { '@type': 'PostalAddress', addressLocality: 'Ho Chi Minh City', addressCountry: 'VN' },
-  sameAs: ['https://www.linkedin.com/in/phan-trong-hau/', 'https://github.com/Phan-Trong-Hau', 'https://www.facebook.com/phantronghauJs'],
+  sameAs: ['https://www.linkedin.com/in/phan-trong-hau/', 'https://github.com/Phan-Trong-Hau', 'https://www.facebook.com/phantronghauJs', 'https://x.com/Phan_Trong_Hau'],
   '@id': `${SITE}/#person`,
   givenName: 'Hậu',
   familyName: 'Phan',
@@ -187,6 +187,7 @@ export function syncSeo(ROOT) {
 - CV (PDF): ${SITE}/assets/Phan_Trong_Hau_CV.pdf
 - LinkedIn: ${PERSON.sameAs[0]}
 - GitHub: ${PERSON.sameAs[1]}
+- X: ${PERSON.sameAs[3]}
 - Ask his AI assistant Kai: https://kai.phantronghau.com/
 
 ## Projects
