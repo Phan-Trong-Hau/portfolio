@@ -13,6 +13,7 @@
 - LinkedIn: https://www.linkedin.com/in/phan-trong-hau/
 - GitHub: https://github.com/Phan-Trong-Hau
 - X: https://x.com/Phan_Trong_Hau
+- Hugging Face: https://huggingface.co/Phan-Trong-Hau
 - Ask his AI assistant Kai: https://kai.phantronghau.com/
 
 ## Projects
