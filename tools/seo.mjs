@@ -64,7 +64,7 @@ function headFor(html, d, url, otherUrl) {
     if (jpg !== src && fs.existsSync(path.join(ROOT_DIR, jpg))) og = `${SITE}/${jpg}`;
   }
   if (src && kind === 'post' && fs.existsSync(path.join(ROOT_DIR, d, 'cover-og.jpg'))) og = 'cover-og.jpg';
-  const image = og ? new URL(og, here).href : `${SITE}/assets/og-${vi ? 'vi' : 'en'}.jpg`;
+  const image = og ? new URL(og, here).href : `${SITE}/assets/og-${vi ? 'vi' : 'en'}-2.jpg`;
   const enUrl = vi ? otherUrl : here, viUrl = vi ? here : otherUrl;
   const crumbs = [{ name: vi ? 'Trang chủ' : 'Home', item: url(vi ? 'vi' : '') }];
   if (kind !== 'home') crumbs.push({ name: parts[0] === 'blog' ? (vi ? 'Bài viết' : 'Writing') : (vi ? 'Dự án' : 'Projects'), item: url(path.join(...(vi ? ['vi'] : []), parts[0])) });
@@ -173,7 +173,7 @@ export function syncSeo(ROOT) {
   // llms.txt: a plain summary for AI assistants, built from the pages' own titles and descriptions.
   const info = d => { const h = fs.readFileSync(path.join(ROOT, d, 'index.html'), 'utf8'); return { t: unesc(h.match(/<title>([^<]*)<\/title>/)?.[1] ?? '').replace(/ — Phan Tr.*$/, ''), d: unesc(h.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '') }; };
   const list = pre => dirs.filter(d => d.startsWith(pre + path.sep) && d.split(path.sep).length === 2).map(d => `- [${info(d).t}](${url(d)}): ${info(d).d}`).join('\n');
-  fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# Phan Trọng Hậu (Phan Trong Hau)
+  fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# Phan Trọng Hậu
 
 > ${PERSON.description}
 

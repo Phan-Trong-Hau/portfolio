@@ -1,4 +1,4 @@
-# Phan Trọng Hậu (Phan Trong Hau)
+# Phan Trọng Hậu
 
 > Software Engineer in Ho Chi Minh City, Vietnam: full-stack development, system integrations and cloud (GCP, Vercel), now focusing on AI platform engineering. Formerly at Filum AI and Mysheo.
 
