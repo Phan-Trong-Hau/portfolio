@@ -64,7 +64,7 @@ function headFor(html, d, url, otherUrl) {
     if (jpg !== src && fs.existsSync(path.join(ROOT_DIR, jpg))) og = `${SITE}/${jpg}`;
   }
   if (src && kind === 'post' && fs.existsSync(path.join(ROOT_DIR, d, 'cover-og.jpg'))) og = 'cover-og.jpg';
-  const image = og ? new URL(og, here).href : `${SITE}/assets/og-${vi ? 'vi' : 'en'}-2.jpg`;
+  const image = og ? new URL(og, here).href : `${SITE}/assets/og-${vi ? 'vi' : 'en'}-3.jpg`;
   const enUrl = vi ? otherUrl : here, viUrl = vi ? here : otherUrl;
   const crumbs = [{ name: vi ? 'Trang chủ' : 'Home', item: url(vi ? 'vi' : '') }];
   if (kind !== 'home') crumbs.push({ name: parts[0] === 'blog' ? (vi ? 'Bài viết' : 'Writing') : (vi ? 'Dự án' : 'Projects'), item: url(path.join(...(vi ? ['vi'] : []), parts[0])) });
